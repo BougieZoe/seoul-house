@@ -150,7 +150,10 @@ function person(o) {
   for (const z of [-0.28, 0.28]) { const p = new THREE.Group(); p.position.set(0, 1.42, z); const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.6, 0.12), jk); m.position.y = -0.3; p.add(m); const hd = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 5), sk); hd.position.y = -0.62; p.add(hd); g.add(p); arms.push(p); }
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 9), sk); head.position.y = 1.6; head.castShadow = true; g.add(head);
   if (o.hat) { const hat = new THREE.Mesh(new THREE.SphereGeometry(0.135, 10, 7, 0, Math.PI * 2, 0, Math.PI / 2), cm(o.hat, 0.9)); hat.position.y = 1.6; g.add(hat); }
-  else { const hair = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 7), hr); hair.scale.set(1, 0.85, 1); hair.position.set(-0.015, 1.63, 0); g.add(hair); }
+  else { const hair = new THREE.Mesh(new THREE.SphereGeometry(0.129, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.58), hr); hair.position.set(-0.012, 1.598, 0); g.add(hair); }
+  /* eyes and a mouth on the +x face, so a head is not a blank ball */
+  for (const ez of [-0.046, 0.046]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), cm(0x241c18, 0.5)); e.position.set(0.105, 1.617, ez); g.add(e); }
+  { const br = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.012, 0.05), cm(0x6a4a3a, 0.8)); br.position.set(0.116, 1.6, 0); g.add(br); }
   if (o.scarf) { const sc = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.045, 6, 12), cm(o.scarf, 0.9)); sc.rotation.x = Math.PI / 2; sc.position.y = 1.47; g.add(sc); }
   if (o.pack) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.32), cm(o.pack, 0.8)); b.position.set(-0.2, 1.2, 0); g.add(b); }
   if (o.bag) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.3, 0.22), cm(o.bag, 0.8)); b.position.set(0.05, 0.62, 0.34); g.add(b); }
@@ -184,7 +187,7 @@ addPerson({ pts: [[-42, 8.5], [-12, 8.5]], speed: 1.0, pause: 6, jacket: 0xc9553
 addPerson({ pts: [[-42.9, 8.9], [-12.9, 8.9]], speed: 1.0, pause: 6, jacket: 0x34495e, pants: 0x1c1f24, hat: 0x34495e, h: 1.78, umb: 0x2a2a30, start: 0.2 });
 addPerson({ pts: [[-62, 8.3], [62, 8.3]], speed: 2.9, jacket: 0x2a7ab0, pants: 0x111418, hat: 0xe8e8e8, h: 1.72 });
 addPerson({ pts: [[26.6, 6.7], [26.6, 11.2]], speed: 1.2, pause: 4, jacket: 0x3a6a4a, pants: 0x20242a, scarf: 0xe0b84a, pack: 0x2a2a30, h: 1.64, umb: 0xe0b84a, umbSnow: true });
-addPerson({ at: [9.2, 10.7], yaw: -Math.PI / 2, jacket: 0x5a3a2a, puffy: true, pants: 0x2a2a30, scarf: 0xc0392b, h: 1.7, stat: 'vend' });
+addPerson({ at: [10.45, 10.85], yaw: -Math.PI * 0.72, jacket: 0x5a3a2a, puffy: true, pants: 0x2a2a30, scarf: 0xc0392b, h: 1.7, stat: 'vend' });
 addPerson({ at: [-3.2, 11.45], yaw: -Math.PI / 2, jacket: 0xe8d0b0, pants: 0x2a3a4a, h: 1.62, sit: true, y: 0.12, stat: 'cafe' });
 addPerson({ at: [-2.5, 12.1], yaw: Math.PI, jacket: 0x34495e, puffy: true, pants: 0x1c1f24, h: 1.76, sit: true, y: 0.12, stat: 'cafe' });
 addPerson({ at: [2.6, 11.45], yaw: -Math.PI / 2, jacket: 0xb02a6a, puffy: true, pants: 0x20242a, h: 1.66, sit: true, y: 0.12, stat: 'cafe' });

@@ -121,12 +121,10 @@ SHOPS.forEach((s, i) => {
   const cx = (s.x0 + s.x1) / 2, w = s.x1 - s.x0 - 1.2;
   const emi = new THREE.MeshStandardMaterial({ color: 0x1a1f24, emissive: 0xffd9a0, emissiveIntensity: 0, roughness: 0.2 });
   NIGHT_MATS.push({ m: emi, k: 0.9 });
-  const glass = new THREE.Mesh(new THREE.PlaneGeometry(w, 2.2), emi); glass.position.set(cx, 1.5, 12.57); glass.rotation.y = Math.PI; scene.add(glass);
   const st = signTex(s.sign, s.fg, s.bg, 512, 128, s.sign.length > 5 ? 62 : 80);
   const sm = new THREE.MeshStandardMaterial({ map: st, emissiveMap: st, emissive: 0xffffff, emissiveIntensity: 0.35, roughness: 0.6 });
   NIGHT_MATS.push({ m: sm, k: 1.0, base: 0.35 });
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w, 6), 1.5), sm); sign.position.set(cx, 3.55, 12.55); sign.rotation.y = Math.PI; scene.add(sign);
-  box(w + 0.4, 0.15, 1.1, M.dark, cx, 2.7, 12.05, { cast: false }); // awning
 });
 
 // ───────────────────────── ground, alley, sidewalks ─────────────────────────
@@ -219,24 +217,39 @@ streetLamp(-4.5); streetLamp(11);
 plight('lamp1', -4.5, 6.0, 6.1, 0xffd9a0, 22); plight('lamp2', 11, 6.0, 6.1, 0xffd9a0, 22);
 
 function car(x, z, color, ry = 0) {
-  const g = grp(x, 0, z, ry); const body = mat(color, 0.35, { metalness: 0.4 }); body.userData.refl = 0.9;
-  box(4.3, 0.7, 1.8, body, 0, 0.32, 0, { parent: g }); box(2.3, 0.62, 1.6, body, -0.1, 1.0, 0, { parent: g });
-  box(2.31, 0.5, 1.62, new THREE.MeshStandardMaterial({ color: 0x1b2630, roughness: 0.1, metalness: 0.5 }), -0.1, 1.04, 0, { parent: g, cast: false });
-  for (const [a, b] of [[1.3, 0.85], [-1.3, 0.85], [1.3, -0.85], [-1.3, -0.85]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.24, 14), M.dark); w.rotation.x = Math.PI / 2; w.position.set(a, 0.34, b); g.add(w); }
-  const hl = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffeecc, emissiveIntensity: 0 }); NIGHT_MATS.push({ m: hl, k: 0.6 });
-  box(0.06, 0.16, 1.3, hl, 2.17, 0.5, 0, { parent: g, cast: false });
-  box(0.06, 0.12, 1.3, new THREE.MeshStandardMaterial({ color: 0x700, emissive: 0xff1100, emissiveIntensity: 0.15 }), -2.17, 0.55, 0, { parent: g, cast: false });
-  const rx = Math.abs(Math.cos(ry)) > 0.5; addCol(x - (rx ? 2.2 : 0.95), x + (rx ? 2.2 : 0.95), z - (rx ? 0.95 : 2.2), z + (rx ? 0.95 : 2.2), 0, 1.5);
+  const g = grp(x, 0, z, ry);
+  const body = mat(color, 0.3, { metalness: 0.45 }); body.userData.refl = 0.9;
+  const glassM = new THREE.MeshStandardMaterial({ color: 0x121a22, roughness: 0.08, metalness: 0.6 });
+  const trim = mat(0x1a1d20, 0.6);
+  /* lower body, sills, bonnet and boot */
+  box(4.34, 0.44, 1.8, body, 0, 0.34, 0, { parent: g });
+  box(4.2, 0.22, 1.84, body, 0, 0.72, 0, { parent: g });
+  box(1.5, 0.12, 1.76, body, 1.36, 0.9, 0, { parent: g });
+  box(1.15, 0.12, 1.76, body, -1.55, 0.9, 0, { parent: g });
+  /* cabin: glass box with a roof panel and four pillars */
+  box(2.18, 0.46, 1.62, glassM, -0.12, 0.92, 0, { parent: g, cast: false });
+  box(2.26, 0.1, 1.56, body, -0.12, 1.36, 0, { parent: g });
+  for (const [px, pz] of [[1.0, 0.79], [1.0, -0.79], [-1.24, 0.79], [-1.24, -0.79]]) box(0.1, 0.5, 0.08, body, px, 0.92, pz, { parent: g, cast: false });
+  box(0.1, 0.5, 1.6, body, -1.3, 0.92, 0, { parent: g, cast: false });
+  /* wheels with rims, and the arches they sit in */
+  for (const [wx, wz] of [[1.34, 0.86], [1.34, -0.86], [-1.36, 0.86], [-1.36, -0.86]]) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.22, 18), trim);
+    w.rotation.x = Math.PI / 2; w.position.set(wx, 0.33, wz); w.castShadow = true; g.add(w);
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.235, 14), mat(0xb9bec2, 0.3, { metalness: 0.8 }));
+    rim.rotation.x = Math.PI / 2; rim.position.set(wx, 0.33, wz); g.add(rim);
+    box(0.78, 0.16, 0.06, trim, wx, 0.62, wz > 0 ? 0.9 : -0.9, { parent: g, cast: false });
+  }
+  /* lights, grille, plate, mirrors */
+  const hl = new THREE.MeshStandardMaterial({ color: 0xfff6e2, emissive: 0xffeec2, emissiveIntensity: 0 }); NIGHT_MATS.push({ m: hl, k: 0.7 });
+  const tl = new THREE.MeshStandardMaterial({ color: 0x8a1a14, emissive: 0xff2a12, emissiveIntensity: 0.12 }); NIGHT_MATS.push({ m: tl, k: 0.5, base: 0.12 });
+  for (const hz of [-0.62, 0.62]) { box(0.06, 0.14, 0.36, hl, 2.16, 0.66, hz, { parent: g, cast: false }); box(0.06, 0.14, 0.3, tl, -2.16, 0.7, hz, { parent: g, cast: false }); }
+  box(0.06, 0.16, 1.0, trim, 2.17, 0.42, 0, { parent: g, cast: false });
+  box(0.03, 0.12, 0.34, mat(0xe8e6dc, 0.7), -2.18, 0.42, 0, { parent: g, cast: false });
+  for (const mz of [-0.95, 0.95]) box(0.14, 0.1, 0.12, body, 0.92, 1.02, mz, { parent: g, cast: false });
+  addCol(x - (Math.abs(Math.cos(ry)) > 0.5 ? 2.2 : 0.95), x + (Math.abs(Math.cos(ry)) > 0.5 ? 2.2 : 0.95), z - (Math.abs(Math.cos(ry)) > 0.5 ? 0.95 : 2.2), z + (Math.abs(Math.cos(ry)) > 0.5 ? 0.95 : 2.2), 0, 1.5);
 }
 car(-18, 10.1, 0xe9ebec); car(-9.5, 10.0, 0x24344d, Math.PI); car(31, 10.2, 0x7b8086);
-// vending machine (interactive) beside the convenience store
-{
-  const g = grp(9.2, 0.12, 11.55); box(1.0, 1.9, 0.8, mat(0x1f5aa8, 0.4), 0, 0, 0, { parent: g, col: false });
-  const fm = new THREE.MeshStandardMaterial({ color: 0x223, emissive: 0xfff0d0, emissiveIntensity: 0.55 }); NIGHT_MATS.push({ m: fm, k: 0.8, base: 0.55 });
-  const front = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.2), fm); front.position.set(0, 1.15, -0.41); front.rotation.y = Math.PI; g.add(front);
-  addCol(8.65, 9.75, 11.15, 11.95, 0.1, 2);
-  addInteract({ pos: new THREE.Vector3(9.2, 1.2, 11.2), r: 2.2, label: () => T('vend'), act() { toast(T('vend_t')); sfx('click'); } });
-}
+// vending machine: rebuilt in p10_korean.js
 // recycling bins (분리수거) and a laundry-free bicycle
 for (const [i, c] of [0x2b7bd1, 0x3a9b4a, 0xe0b52a].entries()) box(0.7, 1.0, 0.6, mat(c, 0.6), -9.6 + i * 0.8, 0.12, 5.6, { col: true });
 {

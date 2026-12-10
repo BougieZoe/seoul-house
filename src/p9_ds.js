@@ -1460,13 +1460,93 @@ var SHOPDOOR0 = 12.25,
       }
     });
   }
+  /* what a product is, from its name: a can, a bottle, a cup noodle,
+     a ramen packet, a snack bag or a box */
+  function vKind(n) {
+    if (/\uCEF5|\uC0AC\uBC1C|\uC6B0\uB3D9/.test(n)) return "cup";
+    if (/\uB77C\uBA74|\uC9DC\uD30C|\uBD88\uB2ED|\uBA74/.test(n)) return "packet";
+    if (/\uAE65|\uCE69|\uACFC\uC790|\uC2A4\uB0C5|\uCD08\uCF54|\uCF58/.test(n)) return "bag";
+    if (/\uC2A4\uD32C|\uD1B5\uC870\uB9BC|\uCC38\uC774\uC298|\uCF5C\uB77C|\uC0AC\uC774\uB2E4|\uB9E5\uC8FC|\uCE74\uC2A4|\uC2DD\uD61C/.test(n)) return "can";
+    if (/\uC6B0\uC720|\uCEE4\uD53C|\uB9E5\uC2EC|\uD3EC\uCE74|\uAC8C\uD1A0|\uC218|\uCC28|\uC74C\uB8CC|\uC18C\uC8FC|\uC8FC\uC2A4/.test(n)) return "bottle";
+    return "box";
+  }
+  var PLBL = {};
+  function prodLabel(name, color, fg) {
+    var k = name + color;
+    if (PLBL[k]) return PLBL[k];
+    var t = ctex(160, 200, function (g, W, H) {
+      g.fillStyle = color; g.fillRect(0, 0, W, H);
+      g.fillStyle = "rgba(255,255,255,0.2)"; g.fillRect(0, 0, W, 26);
+      g.fillStyle = fg || "#ffffff";
+      g.font = '700 36px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+      g.textAlign = "center"; g.textBaseline = "middle";
+      var lines = [], cur = "";
+      for (var i = 0; i < name.length; i++) { cur += name[i]; if (cur.length >= 3) { lines.push(cur); cur = ""; } }
+      if (cur) lines.push(cur);
+      lines.slice(0, 3).forEach(function (L, i) { g.fillText(L, W / 2, H * 0.34 + i * 42); });
+    });
+    PLBL[k] = new THREE.MeshStandardMaterial({ map: t, roughness: 0.72 });
+    return PLBL[k];
+  }
+  function vProduct(kind, it) {
+    var g = new THREE.Group();
+    var body = mat(parseInt(it[1].replace("#", ""), 16), 0.6);
+    var lm = prodLabel(it[0], it[1], it[3]);
+    function lab(w, h, z, y) {
+      var p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), lm);
+      p.position.set(0, y || 0, z);
+      g.add(p);
+    }
+    if (kind === "can") {
+      var c = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.125, 14), body); c.position.y = 0.0625; g.add(c);
+      var tp = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.009, 14), mat(0xc9ccd0, 0.3, { metalness: 0.85 })); tp.position.y = 0.129; g.add(tp);
+      lab(0.06, 0.098, 0.037, 0.065);
+    } else if (kind === "bottle") {
+      var b = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.16, 14), body); b.position.y = 0.08; g.add(b);
+      var nk = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.031, 0.06, 12), body); nk.position.y = 0.19; g.add(nk);
+      var cp = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.024, 12), mat(0xf2f2f0, 0.4)); cp.position.y = 0.232; g.add(cp);
+      lab(0.068, 0.11, 0.043, 0.08);
+    } else if (kind === "cup") {
+      var cu = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.036, 0.095, 14), body); cu.position.y = 0.048; g.add(cu);
+      var lid = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.013, 14), mat(0xe9e6de, 0.5)); lid.position.y = 0.101; g.add(lid);
+      lab(0.072, 0.072, 0.046, 0.05);
+    } else if (kind === "packet") {
+      var pk = new THREE.Mesh(new THREE.BoxGeometry(0.135, 0.16, 0.035), body); pk.position.y = 0.08; g.add(pk);
+      lab(0.112, 0.14, 0.019, 0.08);
+    } else if (kind === "bag") {
+      var bg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.15, 0.055), body); bg.position.y = 0.075; g.add(bg);
+      lab(0.098, 0.128, 0.029, 0.075);
+    } else {
+      var bx2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.13, 0.08), body); bx2.position.y = 0.065; g.add(bx2);
+      lab(0.082, 0.108, 0.041, 0.065);
+    }
+    g.traverse(function (o) { if (o.isMesh) o.castShadow = true; });
+    return g;
+  }
+  /* one shelf row: real products standing on the board, a price rail in front */
   function facingPlane(items, x, y, z, ry, w, h) {
-    var t = facingStrip(items);
-    var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: 0.72 }));
-    m.position.set(x, y, z);
-    m.rotation.y = ry;
-    scene.add(m);
-    return m;
+    var g = new THREE.Group();
+    g.position.set(x, y - h / 2, z);
+    g.rotation.y = ry;
+    scene.add(g);
+    var n = items.length, step = w / n;
+    for (var i = 0; i < n; i++) {
+      var it = items[i], kind = vKind(it[0]);
+      var copies = kind === "packet" || kind === "bag" ? 2 : 3;
+      var span = step * 0.78;
+      for (var k = 0; k < copies; k++) {
+        var m = vProduct(kind, it);
+        var lx = -w / 2 + step * (i + 0.5);
+        if (copies > 1) lx += -span / 2 + span * (k / (copies - 1));
+        m.position.set(lx, 0, 0);
+        m.rotation.y = (Math.random() - 0.5) * 0.34;
+        g.add(m);
+      }
+    }
+    var tag = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.075), new THREE.MeshStandardMaterial({ map: facingStrip(items), roughness: 0.8 }));
+    tag.position.set(0, 0.005, 0.07);
+    g.add(tag);
+    return g;
   }
 
   /* ---------------- back wall: four drink fridges ---------------- */
@@ -3453,15 +3533,20 @@ TICKERS.push(function () {
       shBox(scene, 0.82, 0.64, 0.02, new THREE.MeshStandardMaterial({ color: 0xffd9a0, emissive: 0xffc978, emissiveIntensity: 0.55 }), wx, 3.59, 12.33, { cast: false });
       shBox(scene, 0.02, 0.64, 0.02, 0xcfc6b6, wx, 3.59, 12.32, { r: 0.6, cast: false });
     }
-    /* A-frame menu board on the pavement */
+    /* A-frame menu board: two frames leaning together, feet on the pavement */
     var bx = cx - 1.0,
-      bz = 11.95;
-    var ax = shBox(scene, 0.52, 0.72, 0.05, 0x2b2b2b, bx, 0.12, bz, { r: 0.6 });
-    ax.rotation.x = -0.18;
-    var tx = signTex("\uC601\uC5C5\uC911", "#FFF8EA", "#2a1d15", 300, 420, 54);
-    var bd = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.58), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.8 }));
-    bd.position.set(bx, 0.48, bz - 0.04);
-    bd.rotation.x = -0.18;
+      bz = 11.9;
+    for (var lf = 0; lf < 2; lf++) {
+      var lz = bz + (lf ? 0.16 : -0.16);
+      shBox(scene, 0.05, 0.94, 0.05, 0x3a3a3a, bx - 0.25, 0.12, lz, { r: 0.6, cast: false });
+      shBox(scene, 0.05, 0.94, 0.05, 0x3a3a3a, bx + 0.25, 0.12, lz, { r: 0.6, cast: false });
+      shBox(scene, 0.55, 0.04, 0.04, 0x3a3a3a, bx, 0.12, lz, { r: 0.6, cast: false });
+    }
+    shBox(scene, 0.55, 0.86, 0.03, 0x2b2b2b, bx, 0.16, bz - 0.17, { r: 0.6, cast: false });
+    var tx = signTex("\uC601\uC5C5\uC911", "#FFF8EA", "#2a1d15", 300, 460, 54);
+    var bd = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.7), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.8 }));
+    bd.position.set(bx, 0.59, bz - 0.188);
+    bd.rotation.y = Math.PI;
     scene.add(bd);
   });
 })();
