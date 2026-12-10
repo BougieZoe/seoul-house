@@ -699,7 +699,7 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
   }
 
   /* ---------------- the grand piano ---------------- */
-  var PX = -4.05, PZ = -4.35, PY = Y1;
+  var PX = 1.35, PZ = -5.5, PY = Y2;
   var piano = grp(PX, PY, PZ, 0.85);
   var black = 0x14161a, ivory = 0xf3efe4;
   var gloss = mat(black, 0.18, { metalness: 0.25 });
@@ -739,11 +739,15 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
   var shade = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.2, 0.22, 16, 1, true),
     new THREE.MeshStandardMaterial({ color: 0xfff0d2, emissive: 0xffe6b8, emissiveIntensity: 0.5, side: THREE.DoubleSide, roughness: 0.7 }));
   shade.position.set(PX + 1.5, PY + 1.56, PZ + 0.9); scene.add(shade);
-  addCol(PX - 0.85, PX + 0.85, PZ - 1.1, PZ + 0.6, 0, 1.1);
+  addCol(PX - 0.85, PX + 0.85, PZ - 1.1, PZ + 0.6, Y2, Y2 + 1.1);
   addInteract({
-    pos: V(PX, 1.0, PZ + 0.4), r: 1.7,
-    label: function () { return "钢琴 · 弹一首"; },
-    act: function () { S.piano = !S.piano; sfx("click"); }
+    pos: V(PX + Math.sin(0.85) * 1.2, Y2 + 1.0, PZ + Math.cos(0.85) * 1.2), r: 2.0,
+    label: function () { return "坐下来弹一首"; },
+    act: function () {
+      P.x = PX + Math.sin(0.85) * 1.3; P.z = PZ + Math.cos(0.85) * 1.3;
+      P.y = Y2; P.vx = 0; P.vz = 0; P.vy = 0;
+      P.yaw = 0.85; P.pitch = -0.16; sfx("click");
+    }
   });
 
   /* ---------------- the whisky and wine corner ---------------- */
@@ -845,4 +849,51 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
       act: function () { sfx("click"); }
     });
   });
+})();
+
+/* =====================================================================
+   Inside the fridge: what someone who cooks for a living actually keeps,
+   stacked a bit unevenly - jars, soju, beer, kimchi, eggs, leftovers.
+   ===================================================================== */
+(function shFridgeStock() {
+  var X0 = -5.66, X1 = -5.16, Z0 = -10.82, Z1 = -10.24;
+  var y0 = Y1 + 0.06;
+  function put(w, h, d, c, x, y, z, rot, r) {
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c, r === undefined ? 0.55 : r));
+    m.position.set(x, y, z); m.rotation.y = rot || 0; m.castShadow = true; scene.add(m); return m;
+  }
+  function jar(rad, h, c, x, y, z) {
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, 12), mat(c, 0.3));
+    m.position.set(x, y, z); m.castShadow = true; scene.add(m);
+    var lid = new THREE.Mesh(new THREE.CylinderGeometry(rad * 1.05, rad * 1.05, 0.02, 12), mat(0x8a8f92, 0.5));
+    lid.position.set(x, y + h / 2 + 0.01, z); scene.add(lid);
+  }
+  /* three shelves */
+  for (var sh = 0; sh < 3; sh++) {
+    var sy = y0 + 0.52 + sh * 0.44;
+    put(X1 - X0, 0.02, Z1 - Z0, 0xe8ecee, (X0 + X1) / 2, sy, (Z0 + Z1) / 2, 0, 0.7);
+  }
+  /* top shelf: leftovers and jars, deliberately not lined up */
+  jar(0.055, 0.11, 0xc0392b, X0 + 0.1, y0 + 1.52, Z0 + 0.12);
+  jar(0.05, 0.09, 0x6b8e23, X0 + 0.22, y0 + 1.51, Z0 + 0.1);
+  put(0.14, 0.09, 0.14, 0xe9e4d8, X0 + 0.12, y0 + 1.53, Z0 + 0.34, 0.3);
+  put(0.13, 0.08, 0.13, 0xdfe4e8, X0 + 0.3, y0 + 1.52, Z0 + 0.36, -0.2);
+  put(0.1, 0.2, 0.1, 0xf2efe6, X0 + 0.4, y0 + 1.58, Z0 + 0.16, 0.15);
+  /* middle shelf: soju, beer, milk, a big kimchi tub */
+  jar(0.055, 0.1, 0xd8f0c0, X0 + 0.08, y0 + 1.08, Z0 + 0.1);
+  jar(0.055, 0.1, 0xd8f0c0, X0 + 0.18, y0 + 1.08, Z0 + 0.11);
+  jar(0.05, 0.13, 0x3a5a2a, X0 + 0.3, y0 + 1.1, Z0 + 0.1);
+  put(0.11, 0.13, 0.11, 0xf4f0e2, X0 + 0.12, y0 + 1.1, Z0 + 0.34, -0.25);
+  put(0.11, 0.13, 0.11, 0xf4f0e2, X0 + 0.26, y0 + 1.1, Z0 + 0.33, 0.4);
+  jar(0.13, 0.22, 0xb03a22, X0 + 0.42, y0 + 1.15, Z0 + 0.22);
+  /* bottom: vegetables, eggs, a bag of something */
+  put(0.16, 0.1, 0.16, 0x8a9a4a, X0 + 0.1, y0 + 0.55, Z0 + 0.12, 0.5);
+  put(0.12, 0.07, 0.2, 0xd9d2c0, X0 + 0.26, y0 + 0.54, Z0 + 0.14, -0.3);
+  put(0.1, 0.16, 0.1, 0xf2f0e8, X0 + 0.4, y0 + 0.58, Z0 + 0.1, 0.2);
+  for (var e = 0; e < 6; e++) {
+    var em = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), mat(0xe8dcc0, 0.6));
+    em.position.set(X0 + 0.1 + (e % 3) * 0.05, y0 + 0.63, Z0 + 0.34 + Math.floor(e / 3) * 0.05);
+    scene.add(em);
+  }
+  put(0.2, 0.18, 0.14, 0xdfe4e8, X0 + 0.3, y0 + 0.6, Z0 + 0.38, 0.35);
 })();

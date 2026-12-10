@@ -4294,7 +4294,7 @@ TICKERS.push(function () {
 
   /* ---- 김치냉장고: the stand-alone unit every Korean kitchen has, next to the run ---- */
   var kx = -5.62,
-    kz = -7.55;
+    kz = -9.5;
   shBox(scene, 0.62, 1.28, 0.66, 0xeef0ee, kx, Y1, kz, { r: 0.45, cast: true });
   shBox(scene, 0.66, 0.05, 0.7, 0xd6d9d6, kx, Y1 + 1.28, kz, { r: 0.4, cast: false });
   shBox(scene, 0.58, 0.03, 0.02, 0xb9bdbb, kx, Y1 + 0.72, kz - 0.34, { r: 0.5, cast: false });
