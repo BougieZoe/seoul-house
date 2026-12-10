@@ -158,8 +158,11 @@ function patchWeather(mat) {
 const std = (o, wx, tile) => { const m = new THREE.MeshStandardMaterial(o); if (wx) patchWeather(m); if (tile) m.userData.tile = tile; return m; };
 const M = {
   brick: std({ map: TEX.brick, roughness: 0.92 }, true, [1.05, 0.52]),
-  plaster: std({ color: 0xf1ebdf, roughness: 0.95 }),
-  ceiling: std({ color: 0xf6f3ec, roughness: 1 }),
+  /* a Korean flat is papered a warm off-white and its ceiling is white board;
+     both carry a little self-light so they stay warm inside, where the sky
+     hemisphere can only give them the cool end of its gradient. */
+  plaster: std({ color: 0xfdf6ea, roughness: 0.95, emissive: 0xfff1dc, emissiveIntensity: 0.14 }),
+  ceiling: std({ color: 0xfefcf6, roughness: 1, emissive: 0xfff6e8, emissiveIntensity: 0.2 }),
   wood: std({ map: TEX.wood, roughness: 0.55 }, false, [1.2, 1.2]),
   tile: std({ map: TEX.tile, roughness: 0.35 }, false, [0.6, 0.6]),
   tile2: std({ map: TEX.tile2, roughness: 0.6 }, false, [0.6, 0.6]),

@@ -1306,7 +1306,7 @@ function shNapaCabbage(x, y, z, s, ry) {
 })();
 
 /* =====================================================================
-   SEOUL STREET — 7-ELEVEN, stalls, faces, jump, small details
+   SEOUL STREET — CU, stalls, faces, jump, small details
    ===================================================================== */
 var SHOPX0 = 8.2,
   SHOPX1 = 21.0,
@@ -1385,24 +1385,41 @@ var SHOPDOOR0 = 12.25,
     shBox(scene, 0.94, 0.04, 0.055, 0x7f868c, d[0], SHOPY + 2.29, SHOPZ0 + 0.05, { r: 0.4, m: 0.3 });
   });
   box(1.5, 0.012, 0.7, cm(0x3e474e, 0.9), 13.2, SHOPY + 0.006, 13.05, { cast: false });
-  /* 7-ELEVEN sign */
+  /* CU sign — the Korean convenience-store chain: a purple field, a white wordmark,
+     one lime rule under it and the branch line in Korean underneath. */
   var sign = ctex(1400, 260, function (g, w, h) {
-    g.fillStyle = "#f7f4ea";
+    g.fillStyle = "#5b2b82";
     g.fillRect(0, 0, w, h);
-    g.fillStyle = "#e4572e";
-    g.fillRect(0, 0, w, 44);
-    g.fillStyle = "#f68b1f";
-    g.fillRect(0, h - 40, w, 40);
-    g.fillStyle = "#00754a";
-    g.fillRect(0, 44, w, 22);
-    g.fillStyle = "#0b3d2c";
-    g.font = '900 150px "Arial Black","Helvetica Neue",sans-serif';
+    g.fillStyle = "#3f1f5c";
+    g.fillRect(0, 0, w, 16);
+    g.fillStyle = "#ffffff";
+    g.font = '900 172px "Arial Black","Helvetica Neue",sans-serif';
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.fillText("7-ELEVEN", w / 2, h * 0.53);
+    g.fillText("CU", w * 0.42, h * 0.42);
+    g.fillStyle = "#8dc63f";
+    g.beginPath();
+    g.arc(w * 0.42 + 168, h * 0.29, 20, 0, 7);
+    g.fill();
+    g.fillStyle = "#ffffff";
+    g.font = '700 44px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.fillText("\uC11C\uC6B8\uC9D1 \uC55E \uD3B8\uC758\uC810", w * 0.42, h * 0.74);
+    g.fillStyle = "#8dc63f";
+    g.fillRect(w * 0.80, h * 0.20, 5, h * 0.60);
+    g.fillStyle = "#ffffff";
+    g.font = '700 52px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.textAlign = "left";
+    g.fillText("24\uC2DC\uAC04", w * 0.825, h * 0.44);
+    g.font = '600 34px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.fillStyle = "#d9c8ea";
+    g.fillText("\uC5F0\uC911\uBB34\uD734", w * 0.825, h * 0.66);
   });
-  var sgn = new THREE.Mesh(new THREE.PlaneGeometry(9.4, 1.6), new THREE.MeshStandardMaterial({ map: sign, emissiveMap: sign, emissive: 0xffffff, emissiveIntensity: 0.45, roughness: 0.6 }));
-  sgn.position.set(13.2, 3.5, SHOPZ0 - 0.04);
+  /* the sign faces the street, on its own board standing proud of the facade */
+  shBox(scene, 9.6, 1.78, 0.2, 0x3f1f5c, 13.2, 2.62, SHOPZ0 - 0.34, { r: 0.5, cast: false });
+  shBox(scene, 9.7, 0.07, 0.26, 0x8dc63f, 13.2, 2.58, SHOPZ0 - 0.36, { r: 0.5, cast: false });
+  var sgn = new THREE.Mesh(new THREE.PlaneGeometry(9.4, 1.6), new THREE.MeshStandardMaterial({ map: sign, emissiveMap: sign, emissive: 0xffffff, emissiveIntensity: 0.5, roughness: 0.6 }));
+  sgn.position.set(13.2, 3.5, SHOPZ0 - 0.45);
+  sgn.rotation.y = Math.PI;
   scene.add(sgn);
   /* interior lights */
   var LED = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff8ee, emissiveIntensity: 0.42, roughness: 0.5 });
@@ -1415,7 +1432,86 @@ var SHOPDOOR0 = 12.25,
     pl.position.set(x, 2.55, 15.0);
     scene.add(pl);
   });
-  /* back wall: four drink fridges */
+  /* ---------------- product facings ----------------
+     A Korean convenience store reads by its facings: eight packages to a shelf,
+     the brand colour block on top, a price tag on the rail under it. One strip
+     texture per shelf row instead of one texture per package. */
+  function facingStrip(items) {
+    return ctex(1600, 200, function (g, W, H) {
+      var n = items.length,
+        cw = W / n;
+      for (var i = 0; i < n; i++) {
+        var it = items[i],
+          x0 = i * cw;
+        g.fillStyle = it[1];
+        g.fillRect(x0 + 3, 10, cw - 6, H - 36);
+        g.fillStyle = "rgba(255,255,255,0.16)";
+        g.fillRect(x0 + 3, 10, cw - 6, 16);
+        g.fillStyle = it[3] || "#ffffff";
+        g.font = '700 30px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText(it[0], x0 + cw / 2, H * 0.40);
+        g.fillStyle = "#fffaf0";
+        g.fillRect(x0 + 8, H - 24, cw - 16, 16);
+        g.fillStyle = "#c0392b";
+        g.font = '700 19px "Apple SD Gothic Neo",sans-serif';
+        g.fillText(it[2], x0 + cw / 2, H - 15);
+      }
+    });
+  }
+  function facingPlane(items, x, y, z, ry, w, h) {
+    var t = facingStrip(items);
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: 0.72 }));
+    m.position.set(x, y, z);
+    m.rotation.y = ry;
+    scene.add(m);
+    return m;
+  }
+
+  /* ---------------- back wall: four drink fridges ---------------- */
+  var FRIDGE = [
+    [
+      ["삼다수 2L", "#1b6ca8", "1,100"],
+      ["아이시스", "#3b8fc4", "900"],
+      ["게토레이", "#3aa0d8", "1,600"],
+      ["포카리스웨트", "#e07a2a", "1,700"],
+      ["파워에이드", "#2a6ac4", "1,800"],
+      ["식혜", "#c9a227", "1,500"],
+      ["옥수수수염차", "#d4b02a", "1,400"],
+      ["보리차", "#8a6a3a", "1,300"],
+    ],
+    [
+      ["코카콜라", "#c0392b", "1,800"],
+      ["칠성사이다", "#2a7a4a", "1,700"],
+      ["환타 오렌지", "#e8802a", "1,600"],
+      ["스프라이트", "#3a9a4a", "1,600"],
+      ["펩시", "#1b4fa3", "1,800"],
+      ["웰치스", "#7a2a8a", "1,700"],
+      ["밀키스", "#c9a227", "1,500"],
+      ["레몬에이드", "#c9c22a", "1,900"],
+    ],
+    [
+      ["참이슬", "#3f8f50", "1,900"],
+      ["처음처럼", "#4a7a9a", "1,900"],
+      ["카스", "#1b4fa3", "2,600"],
+      ["테라", "#2a8a5a", "2,600"],
+      ["클라우드", "#3a6ac4", "2,500"],
+      ["한맥", "#8a3a2a", "2,500"],
+      ["막걸리", "#c9c2a8", "1,800"],
+      ["소주컵", "#dfe3e6", "300"],
+    ],
+    [
+      ["바나나맛우유", "#e8c92a", "1,600", "#4a3a10"],
+      ["초코우유", "#7a4a2a", "1,500"],
+      ["딸기우유", "#d95a7a", "1,500"],
+      ["커피우유", "#8a6a4a", "1,600"],
+      ["맥심 모카골드", "#8a2a2a", "1,700"],
+      ["레쓰비", "#c0392b", "1,200"],
+      ["칸타타", "#2a3a6a", "2,000"],
+      ["조지아", "#1f1f1f", "1,800"],
+    ],
+  ];
   [9.65, 12.45, 15.25, 18.05].forEach(function (fx, fi) {
     var z = 17.85;
     /* fridge shell: back + sides + top + bottom, open at the front */
@@ -1424,45 +1520,125 @@ var SHOPDOOR0 = 12.25,
     shBox(scene, 0.08, 2.35, 0.72, 0xe4e0d6, fx + 1.28, SHOPY, z, { r: 0.5 });
     shBox(scene, 2.62, 0.08, 0.72, 0xe4e0d6, fx, SHOPY + 2.28, z, { r: 0.5 });
     shBox(scene, 2.62, 0.08, 0.72, 0xe4e0d6, fx, SHOPY, z, { r: 0.5 });
-    shBox(scene, 2.42, 2.02, 0.02, new THREE.MeshStandardMaterial({ color: 0xdceef7, transparent: true, opacity: 0.18, roughness: 0.05, depthWrite: false }), fx, SHOPY + 0.15, z - 0.33, { cast: false });
+    /* glass door with a dark Korean-store frame, not a bare pane */
+    shBox(scene, 2.42, 2.02, 0.02, new THREE.MeshStandardMaterial({ color: 0xdceef7, transparent: true, opacity: 0.16, roughness: 0.05, depthWrite: false }), fx, SHOPY + 0.15, z - 0.33, { cast: false });
+    shBox(scene, 2.46, 0.06, 0.05, 0x2b2f33, fx, SHOPY + 0.16, z - 0.34, { r: 0.4, m: 0.3 });
+    shBox(scene, 2.46, 0.06, 0.05, 0x2b2f33, fx, SHOPY + 2.13, z - 0.34, { r: 0.4, m: 0.3 });
+    shBox(scene, 0.05, 2.02, 0.05, 0x2b2f33, fx - 1.2, SHOPY + 0.15, z - 0.34, { r: 0.4, m: 0.3 });
+    shBox(scene, 0.05, 2.02, 0.05, 0x2b2f33, fx + 1.2, SHOPY + 0.15, z - 0.34, { r: 0.4, m: 0.3 });
+    shBox(scene, 0.05, 2.02, 0.05, 0x2b2f33, fx, SHOPY + 0.15, z - 0.34, { r: 0.4, m: 0.3 });
+    shBox(scene, 0.03, 0.42, 0.04, 0x9aa0a4, fx - 0.14, SHOPY + 1.05, z - 0.36, { r: 0.4, m: 0.6 });
+    shBox(scene, 0.03, 0.42, 0.04, 0x9aa0a4, fx + 0.14, SHOPY + 1.05, z - 0.36, { r: 0.4, m: 0.6 });
     for (var s2 = 0; s2 < 4; s2++) {
       var sy = SHOPY + 0.35 + s2 * 0.5;
       shBox(scene, 2.4, 0.025, 0.52, 0xd6dde1, fx, sy, z - 0.06, { r: 0.5, cast: false });
-      for (var k = 0; k < 8; k++) {
-        var px = fx - 1.0 + k * 0.285,
-          py = sy + 0.026;
-        var kind = (fi + s2 + k) % 4;
-        if (kind === 0) shCyl(scene, 0.042, 0.048, 0.16, [0x3b7dd8, 0xd94a3b, 0xf0b429, 0x4aa564][k % 4], px, py, z - 0.1, { seg: 10, r: 0.4, cast: false });
-        else if (kind === 1) shBox(scene, 0.085, 0.15, 0.075, [0x8a5a2b, 0xe8e4d8, 0x2b6ca3][k % 3], px, py, z - 0.1, { r: 0.55, cast: false });
-        else if (kind === 2) shBox(scene, 0.068, 0.13, 0.07, [0xd94a3b, 0xf0b429, 0x7a4aa5][k % 3], px, py, z - 0.1, { r: 0.55, cast: false });
-        else shCyl(scene, 0.036, 0.04, 0.13, 0xe8e4d8, px, py, z - 0.1, { seg: 10, r: 0.3, cast: false });
-      }
+      facingPlane(FRIDGE[fi].slice(0, 4), fx - 0.6, sy + 0.2, z - 0.31, Math.PI, 1.12, 0.4);
+      facingPlane(FRIDGE[fi].slice(4), fx + 0.6, sy + 0.2, z - 0.31, Math.PI, 1.12, 0.4);
+      shBox(scene, 2.4, 0.018, 0.03, 0xd9d3c5, fx, sy - 0.02, z - 0.32, { r: 0.5, cast: false });
     }
     var fl = new THREE.PointLight(0xf0f9ff, 0.8, 1.6, 2);
     fl.position.set(fx, 2.1, z - 0.4);
     scene.add(fl);
   });
-  /* left wall: ramen shelves */
+
+  /* ---------------- left wall: the ramyeon and instant-food run ---------------- */
+  var RUN_L = [
+    [
+      ["신라면", "#c0392b", "1,200"],
+      ["진라면", "#e8622a", "1,100"],
+      ["불닭볶음면", "#232323", "1,400"],
+      ["안성탕면", "#d9a02a", "1,100"],
+      ["짜파게티", "#2f2f2f", "1,300"],
+      ["삼양라면", "#d94a3b", "1,100"],
+      ["육개장", "#8a3a2a", "1,200"],
+      ["비빔면", "#d94f7a", "1,200"],
+    ],
+    [
+      ["육개장사발면", "#b03024", "1,300"],
+      ["새우탕큰사발", "#d96a2a", "1,400"],
+      ["진라면컵", "#e8622a", "1,200"],
+      ["불닭컵", "#232323", "1,500"],
+      ["튀김우동", "#c9a227", "1,300"],
+      ["김치사발면", "#c0392b", "1,200"],
+      ["짜파게티컵", "#2f2f2f", "1,400"],
+      ["매운탕컵", "#a8322a", "1,300"],
+    ],
+    [
+      ["햇반", "#e8e2d4", "1,600", "#3a342c"],
+      ["김치참치", "#d94a3b", "1,900"],
+      ["스팸", "#1f4e9c", "3,200"],
+      ["참치캔", "#e8a02a", "1,500"],
+      ["즉석미역국", "#4a7a3a", "1,200"],
+      ["컵밥", "#c0392b", "1,800"],
+      ["라볶이", "#d94a3b", "2,200"],
+      ["부대찌개", "#8a3a2a", "2,400"],
+    ],
+    [
+      ["숟가락", "#b9b2a4", "500", "#2a2620"],
+      ["젓가락", "#c9a06a", "300", "#2a2620"],
+      ["종이컵", "#dfe3e6", "200", "#2a2620"],
+      ["물티슈", "#7aa8c9", "1,000"],
+      ["화장지", "#e8e2d4", "1,200", "#3a342c"],
+      ["칫솔", "#4aa564", "800"],
+      ["세제", "#3b7dd8", "2,500"],
+      ["우산", "#2a2a2a", "4,000"],
+    ],
+  ];
   for (var rl = 0; rl < 4; rl++) {
     var ry = SHOPY + 0.35 + rl * 0.5;
     shBox(scene, 0.5, 0.03, 3.6, 0xd9d3c5, SHOPX0 + 0.32, ry, 15.2, { r: 0.5, cast: false });
-    for (var ri = 0; ri < 12; ri++) {
-      var rz = 13.5 + ri * 0.29;
-      shBox(scene, 0.24, 0.18, 0.22, [0xd6422a, 0xf0b429, 0x1b4fa3, 0x3c3f42][ri % 4], SHOPX0 + 0.34, ry + 0.03, rz, { r: 0.6, cast: false });
-      var lb = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.12), new THREE.MeshStandardMaterial({ map: signTex(ri % 2 ? "\uC2E0\uB77C\uBA74" : "\uC9C4\uB77C\uBA74", "#c0392b", "#f7e7c8", 220, 140, 34), roughness: 0.7 }));
-      lb.rotation.y = Math.PI / 2;
-      lb.position.set(SHOPX0 + 0.47, ry + 0.13, rz);
-      scene.add(lb);
-    }
+    facingPlane(RUN_L[rl], SHOPX0 + 0.5, ry + 0.2, 15.2, Math.PI / 2, 3.4, 0.4);
+    shBox(scene, 0.02, 0.03, 3.4, 0xf2efe6, SHOPX0 + 0.52, ry - 0.01, 15.2, { r: 0.5, cast: false });
   }
-  /* right wall: snacks */
+
+  /* ---------------- right wall: drinks, coffee, snacks, ice cream ---------------- */
+  var RUN_R = [
+    [
+      ["삼다수", "#1b6ca8", "900"],
+      ["코카콜라", "#c0392b", "1,800"],
+      ["칠성사이다", "#2a7a4a", "1,700"],
+      ["환타", "#e8802a", "1,600"],
+      ["게토레이", "#3aa0d8", "1,600"],
+      ["포카리스웨트", "#e07a2a", "1,700"],
+      ["바나나맛우유", "#e8c92a", "1,600", "#4a3a10"],
+      ["덴마크우유", "#e8e2d4", "1,800", "#2a2620"],
+    ],
+    [
+      ["맥심 모카골드", "#8a2a2a", "1,700"],
+      ["레쓰비", "#c0392b", "1,200"],
+      ["칸타타", "#2a3a6a", "2,000"],
+      ["조지아", "#1f1f1f", "1,800"],
+      ["티오피", "#2a2a2a", "1,900"],
+      ["동서보리차", "#8a6a3a", "1,300"],
+      ["녹차", "#3a7a4a", "1,400"],
+      ["매실차", "#7a8a2a", "1,500"],
+    ],
+    [
+      ["새우깡", "#e8802a", "1,500"],
+      ["포카칩", "#e8c92a", "1,700", "#4a3a10"],
+      ["꼬깔콘", "#d9a02a", "1,500"],
+      ["오징어집", "#c0392b", "1,400"],
+      ["허니버터칩", "#e8d08a", "1,800", "#4a3a10"],
+      ["프링글스", "#c0392b", "2,900"],
+      ["썬칩", "#d96a2a", "1,600"],
+      ["자갈치", "#2a6ac4", "1,400"],
+    ],
+    [
+      ["월드콘", "#2a5a9a", "2,000"],
+      ["투게더", "#e8e2d4", "4,500", "#2a2620"],
+      ["빠삭", "#c9a227", "1,800", "#3a342c"],
+      ["구구콘", "#d95a7a", "2,000"],
+      ["메로나", "#e8c92a", "1,200", "#4a3a10"],
+      ["비비빅", "#7a4a2a", "1,200"],
+      ["초코파이", "#c0392b", "4,500"],
+      ["카스타드", "#e8c92a", "3,800", "#4a3a10"],
+    ],
+  ];
   for (var sl = 0; sl < 4; sl++) {
     var sy2 = SHOPY + 0.4 + sl * 0.48;
     shBox(scene, 0.5, 0.03, 3.2, 0xd9d3c5, SHOPX1 - 0.32, sy2, 15.4, { r: 0.5, cast: false });
-    for (var si = 0; si < 10; si++) {
-      var szz = 14.0 + si * 0.29;
-      shBox(scene, 0.22, 0.17, 0.2, [0x8a5a2b, 0xe4572e, 0xf0b429, 0x4aa564, 0x6a4a9c][si % 5], SHOPX1 - 0.34, sy2 + 0.03, szz, { r: 0.6, cast: false });
-    }
+    facingPlane(RUN_R[sl], SHOPX1 - 0.5, sy2 + 0.19, 15.4, -Math.PI / 2, 3.2, 0.4);
+    shBox(scene, 0.02, 0.03, 3.2, 0xf2efe6, SHOPX1 - 0.52, sy2 - 0.01, 15.4, { r: 0.5, cast: false });
   }
   /* centre display table (drinks / promo) */
   shBox(scene, 2.0, 0.06, 1.0, 0xd8d2c2, cx, SHOPY + 0.9, 15.7, { r: 0.7 });
@@ -1622,9 +1798,9 @@ SH_T.paid = [
   "\u20A9%s \u304A\u652F\u6255\u3044\u3042\u308A\u304C\u3068\u3046\u3054\u3056\u3044\u307E\u3059\uFF01",
 ];
 SH_T.clerk_hi = [
-  "Welcome to 7-Eleven!",
+  "Welcome to CU!",
   "\uc5b4\uc11c \uc624\uc138\uc694, 7\u2011ELEVEN\uc785\ub2c8\ub2e4!",
-  "\u6B22\u8FCE\u5149\u4E34 7-ELEVEN\uFF01",
+  "\u6B22\u8FCE\u5149\u4E34 CU\uFF01",
   "\u3054\u6765\u5E97\u3042\u308A\u304C\u3068\u3046\u3054\u3056\u3044\u307E\u3059\uFF01",
 ];
 function shToast(k, a) {
@@ -1987,12 +2163,12 @@ addCol(SHOPX1 - 0.05, SHOPX1 + 0.2, 12.6, SHOPZ1, 0, 3.1);
 addCol(SHOPX0, SHOPX1, SHOPZ1 - 0.1, SHOPZ1 + 0.2, 0, 3.1);
 
 /* =====================================================================
-   PHASE A — 7-ELEVEN brand, food, price tags, staff, door chime
+   PHASE A — CU brand, food, price tags, staff, door chime
    ===================================================================== */
 (function shBrandStore() {
-  var G = "#00754a",
-    O = "#f68b1f",
-    R = "#e4572e";
+  var G = "#5b2b82",
+    O = "#8dc63f",
+    R = "#3f1f5c";
   var cx = (SHOPX0 + SHOPX1) / 2;
   /* fascia stripes outside + inside back wall */
   [
@@ -2023,7 +2199,7 @@ addCol(SHOPX0, SHOPX1, SHOPZ1 - 0.1, SHOPZ1 + 0.2, 0, 3.1);
     g.fillStyle = "#1f2430";
     g.font = '900 176px "Arial Black",sans-serif';
     g.fillText("2+1", w / 2, 300);
-    g.fillStyle = "#00754a";
+    g.fillStyle = "#5b2b82";
     g.font = '700 48px "Noto Sans KR",sans-serif';
     g.fillText("\uC2E0\uB77C\uBA74 \u00B7 \uC9C4\uB77C\uBA74", w / 2, 390);
     g.fillStyle = "#6b655d";
@@ -2049,7 +2225,7 @@ addCol(SHOPX0, SHOPX1, SHOPZ1 - 0.1, SHOPZ1 + 0.2, 0, 3.1);
     g.fillRect(60, 440, w - 120, 3);
     g.fillStyle = "#bdb3a4";
     g.font = '400 32px "Noto Sans KR",sans-serif';
-    g.fillText("7-ELEVEN COFFEE", w / 2, 510);
+    g.fillText("CU COFFEE", w / 2, 510);
   });
   var pI = ctex(420, 600, function (g, w, h) {
     g.fillStyle = "#eaf4ff";
@@ -2108,7 +2284,7 @@ addCol(SHOPX0, SHOPX1, SHOPZ1 - 0.1, SHOPZ1 + 0.2, 0, 3.1);
     g.fillStyle = "#1f2430";
     g.font = '900 120px "Arial Black",sans-serif';
     g.fillText("1+1", w / 2, 190);
-    g.fillStyle = "#00754a";
+    g.fillStyle = "#5b2b82";
     g.font = '700 34px "Noto Sans KR",sans-serif';
     g.fillText("\uB9CE\uC740 \uC0C1\uD488", w / 2, 230);
   });
@@ -2162,43 +2338,44 @@ addCol(SHOPX0, SHOPX1, SHOPZ1 - 0.1, SHOPZ1 + 0.2, 0, 3.1);
   poster(18.9, 2.18, 13.19, 0.62, 0.52, cmenu, Math.PI);
   for (var cu = 0; cu < 5; cu++) shCyl(scene, 0.035, 0.03, 0.08, 0xffffff, 18.15 + cu * 0.1, SHOPY + 1.7, 13.55, { seg: 10, r: 0.4, cast: false });
   /* ice-cream freezer branding */
-  var iceT = signTex("7-ELEVEN  ICE CREAM", "#eaf4ff", "#1b4fa3", 600, 110, 46);
+  var iceT = signTex("CU  \uC544\uC774\uC2A4\uD06C\uB9BC", "#f3ecfa", "#5b2b82", 600, 110, 46);
   poster(10.2, SHOPY + 0.56, 13.19, 0.9, 0.16, iceT, Math.PI);
   /* floor decal at entrance */
   var dec = ctex(512, 512, function (g, w, h) {
     g.fillStyle = "rgba(0,0,0,0)";
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = "#00754a";
+    g.strokeStyle = "#5b2b82";
     g.lineWidth = 26;
     g.beginPath();
     g.arc(w / 2, h / 2, 200, 0, 6.28);
     g.stroke();
-    g.fillStyle = "#00754a";
-    g.font = '900 150px "Arial Black",sans-serif';
+    g.fillStyle = "#5b2b82";
+    g.font = '900 128px "Arial Black",sans-serif';
     g.textAlign = "center";
-    g.fillText("7", w / 2, 250);
-    g.fillStyle = "#e4572e";
-    g.fillRect(150, 320, 212, 26);
-    g.fillStyle = "#f68b1f";
-    g.fillRect(150, 356, 212, 18);
+    g.fillText("CU", w / 2, 245);
+    g.fillStyle = "#8dc63f";
+    g.fillRect(140, 300, 232, 26);
+    g.fillStyle = "#5b2b82";
+    g.font = '700 52px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.fillText("\uD3B8\uC758\uC810", w / 2, 388);
   });
   var fl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), new THREE.MeshStandardMaterial({ map: dec, transparent: true, roughness: 0.9, depthWrite: false }));
   fl.rotation.x = -Math.PI / 2;
   fl.position.set(13.2, SHOPY + 0.015, 13.15);
   scene.add(fl);
   /* staff apron + name tag + cap */
-  shBox(scene, 0.36, 0.56, 0.035, 0x00754a, 19.6, SHOPY + 0.95, 16.65, { r: 0.85 });
+  shBox(scene, 0.36, 0.56, 0.035, 0x5b2b82, 19.6, SHOPY + 0.95, 16.65, { r: 0.85 });
   shBox(scene, 0.36, 0.09, 0.038, 0xe4572e, 19.6, SHOPY + 1.42, 16.66, { r: 0.8, cast: false });
-  var tag = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.05), new THREE.MeshStandardMaterial({ map: signTex("\uC9C0\uC740", "#ffffff", "#00754a", 220, 90, 44), roughness: 0.8 }));
+  var tag = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.05), new THREE.MeshStandardMaterial({ map: signTex("\uC9C0\uC740", "#ffffff", "#5b2b82", 220, 90, 44), roughness: 0.8 }));
   tag.position.set(19.6, SHOPY + 1.5, 16.66);
   tag.rotation.y = Math.PI;
   scene.add(tag);
-  shBox(scene, 0.24, 0.06, 0.24, 0x00754a, 19.6, SHOPY + 1.72, 16.9, { r: 0.85 });
-  shBox(scene, 0.28, 0.02, 0.28, 0x00623f, 19.6, SHOPY + 1.69, 16.9, { r: 0.85, cast: false });
+  shBox(scene, 0.24, 0.06, 0.24, 0x5b2b82, 19.6, SHOPY + 1.72, 16.9, { r: 0.85 });
+  shBox(scene, 0.28, 0.02, 0.28, 0x3f1f5c, 19.6, SHOPY + 1.69, 16.9, { r: 0.85, cast: false });
   /* model PICK endcap on the centre table */
   var px = 13.2,
     pz = 16.15;
-  shBox(scene, 0.9, 0.55, 0.45, 0x00754a, px, SHOPY + 0.95, pz, { r: 0.75 });
+  shBox(scene, 0.9, 0.55, 0.45, 0x5b2b82, px, SHOPY + 0.95, pz, { r: 0.75 });
   shBox(scene, 0.86, 0.06, 0.42, 0xe4572e, px, SHOPY + 1.48, pz, { r: 0.7 });
   var pickT = ctex(600, 300, function (g, w, h) {
     g.fillStyle = "#0b1f1a";
@@ -2210,7 +2387,7 @@ addCol(SHOPX0, SHOPX1, SHOPZ1 - 0.1, SHOPZ1 + 0.2, 0, 3.1);
     g.fillStyle = "#fff";
     g.font = '600 28px "Noto Sans KR",sans-serif';
     g.fillText("\uC624\uB298\uC758 \uD55C \uC794", w / 2, 136);
-    g.fillStyle = "#00754a";
+    g.fillStyle = "#5b2b82";
     g.fillRect(60, 180, w - 120, 4);
     g.fillStyle = "#bfe8d4";
     g.font = '500 24px "Noto Sans KR",sans-serif';
@@ -3071,7 +3248,7 @@ TICKERS.push(function () {
     var bb = g.boundingBox.clone().applyMatrix4(o.matrixWorld);
     var cx = (bb.min.x + bb.max.x) / 2,
       cz = (bb.min.z + bb.max.z) / 2;
-    /* tree trunk + canopy right in front of 7-Eleven door */
+    /* tree trunk + canopy right in front of the CU door */
     if (cx > 12.2 && cx < 14.4 && cz > 9.2 && cz < 12.15) hide.push(o);
     /* railings / benches in front of cafe door */
     if (cx > -1.9 && cx < 1.9 && cz > 9.2 && cz < 12.35 && bb.max.y < 2.2) hide.push(o);
@@ -3524,7 +3701,7 @@ TICKERS.push(function () {
     scene.add(m);
     return m;
   }
-  /* 7-Eleven centre table: banana milk, soju, cup ramen, triangle kimbap, chips */
+  /* CU centre table: banana milk, soju, cup ramen, triangle kimbap, chips */
   var bx = 13.2,
     bz = 15.7,
     ty = 1.02;
@@ -3883,4 +4060,301 @@ TICKERS.push(function () {
     },
     true,
   );
+})();
+
+/* =====================================================================
+   KOREAN STORE FIT-OUT — the things a Korean convenience store has and a
+   generic one does not: the instant-ramyeon cooker you stand at, the two
+   stools beside it, and the parcel locker on the pavement outside.
+   ===================================================================== */
+(function shKoreanFitout() {
+  var STEEL = 0xc9ced2,
+    DARK = 0x2b2f33;
+  /* ---- 즉석라면 조리기: a steel counter with two hobs, a sink and a hot-water tap ---- */
+  var rx = 11.9,
+    rz = 16.35,
+    rw = 1.3,
+    rd = 0.52,
+    rh = 0.9;
+  shBox(scene, rw, rh, rd, 0xe8e4da, rx, SHOPY, rz, { r: 0.6 });
+  shBox(scene, rw + 0.06, 0.05, rd + 0.06, STEEL, rx, SHOPY + rh, rz, { r: 0.3, m: 0.5 });
+  shBox(scene, rw - 0.1, 0.35, 0.02, 0x3f4448, rx, SHOPY + 0.45, rz - rd / 2 - 0.005, { r: 0.4, m: 0.3 });
+  shBox(scene, 0.06, 0.12, 0.03, 0x8a9094, rx - 0.35, SHOPY + 0.62, rz - rd / 2 - 0.02, { r: 0.4, m: 0.6 });
+  /* two induction rings with the pot sitting on the left one */
+  [-0.3, 0.16].forEach(function (ox, i) {
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.012, 6, 22), new THREE.MeshStandardMaterial({ color: 0x1f2226, roughness: 0.5, metalness: 0.4 }));
+    ring.rotation.x = Math.PI / 2;
+    ring.position.set(rx + ox, SHOPY + rh + 0.055, rz + 0.02);
+    scene.add(ring);
+    shBox(scene, 0.2, 0.012, 0.2, 0x15181b, rx + ox, SHOPY + rh + 0.05, rz + 0.02, { r: 0.5, cast: false });
+  });
+  /* pot of ramyeon, lid half off, steam handled by the existing kitchen rig */
+  shCyl(scene, 0.115, 0.1, 0.16, STEEL, rx - 0.3, SHOPY + rh + 0.06, rz + 0.02, { seg: 18, r: 0.35, m: 0.5 });
+  shCyl(scene, 0.12, 0.12, 0.012, 0xd9a02a, rx - 0.3, SHOPY + rh + 0.2, rz + 0.02, { seg: 18, r: 0.5 });
+  /* sink + hot-water spout on the right end */
+  shBox(scene, 0.34, 0.02, 0.34, 0x9aa0a4, rx + 0.42, SHOPY + rh + 0.05, rz, { r: 0.3, m: 0.6 });
+  shBox(scene, 0.04, 0.28, 0.04, STEEL, rx + 0.55, SHOPY + rh + 0.07, rz - 0.14, { r: 0.4, m: 0.6 });
+  shBox(scene, 0.16, 0.03, 0.03, STEEL, rx + 0.47, SHOPY + rh + 0.33, rz - 0.14, { r: 0.4, m: 0.6 });
+  /* cup-ramyeon rack standing on the counter */
+  for (var i = 0; i < 3; i++) {
+    shCyl(scene, 0.045, 0.038, 0.1, [0xc0392b, 0x232323, 0xd96a2a][i], rx - 0.52 + i * 0.1, SHOPY + rh + 0.06, rz + 0.16, { seg: 12, r: 0.4, cast: false });
+  }
+  /* the sign over it, and a waste slot under the counter */
+  var rt = ctex(700, 200, function (g, w, h) {
+    g.fillStyle = "#1f2a3a";
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = "#8dc63f";
+    g.fillRect(0, 0, w, 10);
+    g.fillStyle = "#ffffff";
+    g.font = '800 74px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText("즉석라면", w / 2, h * 0.42);
+    g.fillStyle = "#8dc63f";
+    g.font = '700 40px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.fillText("전자레인지 · 온수", w / 2, h * 0.78);
+  });
+  var rsm = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.25), new THREE.MeshStandardMaterial({ map: rt, emissiveMap: rt, emissive: 0xffffff, emissiveIntensity: 0.2, roughness: 0.7 }));
+  rsm.position.set(rx, SHOPY + 2.02, rz - rd / 2 - 0.02);
+  rsm.rotation.y = Math.PI;
+  scene.add(rsm);
+  shBox(scene, 0.012, 0.85, 0.012, 0x6e7478, rx - 0.38, SHOPY + 1.25, rz - rd / 2 - 0.02, { r: 0.5, cast: false });
+  shBox(scene, 0.012, 0.85, 0.012, 0x6e7478, rx + 0.38, SHOPY + 1.25, rz - rd / 2 - 0.02, { r: 0.5, cast: false });
+  shBox(scene, 0.2, 0.14, 0.02, DARK, rx - 0.45, SHOPY + 0.2, rz - rd / 2 - 0.01, { r: 0.4 });
+  /* a microwave beside the sink */
+  shBox(scene, 0.42, 0.28, 0.34, 0x1f2226, rx + 0.2, SHOPY + rh + 0.05, rz + 0.02, { r: 0.4, m: 0.2 });
+  shBox(scene, 0.24, 0.18, 0.01, 0x3a3f44, rx + 0.16, SHOPY + rh + 0.1, rz - 0.16, { r: 0.3, m: 0.5 });
+  addCol(rx - rw / 2, rx + rw / 2, rz - rd / 2, rz + rd / 2, SHOPY, SHOPY + 1.0);
+
+  /* ---- two stools at the cooker, the way people actually eat there ---- */
+  [rx - 0.34, rx + 0.34].forEach(function (sx) {
+    var sz = rz - 0.62;
+    shCyl(scene, 0.17, 0.17, 0.04, 0xd9d3c5, sx, SHOPY + 0.6, sz, { seg: 16, r: 0.6 });
+    shCyl(scene, 0.03, 0.03, 0.6, 0x8a9094, sx, SHOPY, sz, { seg: 10, r: 0.4, m: 0.4 });
+    shCyl(scene, 0.16, 0.16, 0.02, 0x8a9094, sx, SHOPY + 0.02, sz, { seg: 16, r: 0.4, m: 0.4 });
+  });
+
+  /* ---- 택배함: the parcel locker on the pavement outside, which every Korean
+         convenience store has and almost no rendered one does ---- */
+  var px = 15.5,
+    pz = 12.15;
+  shBox(scene, 1.15, 1.85, 0.5, 0x5b2b82, px, 0.06, pz, { r: 0.6, cast: true });
+  shBox(scene, 1.19, 0.08, 0.54, 0x3f1f5c, px, 1.91, pz, { r: 0.5, cast: false });
+  var cols = 3,
+    rows = 4;
+  for (var r = 0; r < rows; r++)
+    for (var c = 0; c < cols; c++) {
+      var dx = px - 0.36 + c * 0.36,
+        dy = 0.24 + r * 0.4;
+      shBox(scene, 0.32, 0.34, 0.02, 0x6e3a96, dx, dy, pz - 0.26, { r: 0.5, cast: false });
+      shBox(scene, 0.05, 0.02, 0.01, 0xd9d3c5, dx + 0.1, dy + 0.2, pz - 0.275, { r: 0.5, cast: false });
+    }
+  var lt = ctex(600, 200, function (g, w, h) {
+    g.fillStyle = "#5b2b82";
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = "#8dc63f";
+    g.fillRect(0, 0, w, 12);
+    g.fillStyle = "#ffffff";
+    g.font = '800 82px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText("택배함", w / 2, h * 0.55);
+  });
+  var lm = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.32), new THREE.MeshStandardMaterial({ map: lt, emissiveMap: lt, emissive: 0xffffff, emissiveIntensity: 0.18, roughness: 0.7 }));
+  lm.position.set(px, 1.62, pz - 0.26);
+  lm.rotation.y = Math.PI;
+  scene.add(lm);
+  addCol(px - 0.6, px + 0.6, pz - 0.3, pz + 0.3, 0, 2.0);
+})();
+
+/* =====================================================================
+   KOREAN INTERIOR PASS
+   The shell was already a Seoul family house; these are the parts that make
+   a Korean home read as one at a glance — the skirting every Korean flat has,
+   the stand-alone kimchi refrigerator beside the kitchen, the water purifier
+   rented by the month, the wall-mounted air conditioner, the bidet panel.
+   ===================================================================== */
+(function shKoreanInterior() {
+  var SKIRT = 0xf7f4ec,
+    WOOD = 0xc9a77a;
+
+  /* ---- 걸레받이: the white skirting board that runs every Korean wall ---- */
+  function skirt(x0, x1, z0, z1, y) {
+    shBox(scene, Math.abs(x1 - x0), 0.09, Math.abs(z1 - z0), SKIRT, (x0 + x1) / 2, y, (z0 + z1) / 2, { r: 0.8, cast: false });
+  }
+  [Y1, Y2].forEach(function (y) {
+    /* front wall, either side of the door opening */
+    skirt(-5.85, -0.62, -2.17, -2.14, y);
+    skirt(0.62, 5.85, -2.17, -2.14, y);
+    /* back wall, skipping the kitchen run on the ground floor */
+    if (y === Y1) {
+      skirt(-5.85, -0.5, -10.87, -10.84, y);
+      skirt(3.55, 5.85, -10.87, -10.84, y);
+    } else skirt(-5.85, 5.85, -10.87, -10.84, y);
+    /* side walls */
+    skirt(-5.87, -5.84, -10.85, -2.17, y);
+    skirt(5.84, 5.87, -10.85, -2.17, y);
+  });
+
+  /* ---- warm daylight bounce so the plaster reads warm, not grey ---- */
+  [
+    [1.6, 2.5, -6.2, 1.9],
+    [-3.0, 2.5, -8.7, 1.7],
+    [0.5, Y2 + 2.2, -8.2, 1.5],
+  ].forEach(function (l) {
+    var pl = new THREE.PointLight(0xffe9c9, l[3], 11, 1.6);
+    pl.position.set(l[0], l[1], l[2]);
+    scene.add(pl);
+  });
+
+  /* ---- 김치냉장고: the stand-alone unit every Korean kitchen has, next to the run ---- */
+  var kx = -5.62,
+    kz = -7.55;
+  shBox(scene, 0.62, 1.28, 0.66, 0xeef0ee, kx, Y1, kz, { r: 0.45, cast: true });
+  shBox(scene, 0.66, 0.05, 0.7, 0xd6d9d6, kx, Y1 + 1.28, kz, { r: 0.4, cast: false });
+  shBox(scene, 0.58, 0.03, 0.02, 0xb9bdbb, kx, Y1 + 0.72, kz - 0.34, { r: 0.5, cast: false });
+  shBox(scene, 0.05, 0.16, 0.03, 0xb9bdbb, kx - 0.2, Y1 + 0.92, kz - 0.35, { r: 0.5, cast: false });
+  var kt = ctex(420, 150, function (g, w, h) {
+    g.fillStyle = "#eef0ee";
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = "#3f5f8a";
+    g.font = '700 54px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText("김치냉장고", w / 2, h * 0.44);
+    g.fillStyle = "#8a9094";
+    g.font = '600 26px "Apple SD Gothic Neo",sans-serif';
+    g.fillText("KIMCHI  ·  220L", w / 2, h * 0.80);
+  });
+  var km = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.18), new THREE.MeshStandardMaterial({ map: kt, roughness: 0.6 }));
+  km.position.set(kx + 0.315, Y1 + 1.02, kz);
+  km.rotation.y = Math.PI / 2;
+  scene.add(km);
+  addCol(kx - 0.33, kx + 0.33, kz - 0.35, kz + 0.35, Y1, Y1 + 1.3);
+
+  /* ---- 정수기: the rented water purifier, by the balcony door ---- */
+  var wx = 5.42,
+    wz = -4.5;
+  shBox(scene, 0.34, 0.96, 0.42, 0xf2f4f4, wx, Y1, wz, { r: 0.4, cast: true });
+  shBox(scene, 0.36, 0.1, 0.44, 0x2f6aa8, wx, Y1 + 0.96, wz, { r: 0.4, cast: false });
+  shBox(scene, 0.06, 0.16, 0.03, 0x9aa0a4, wx - 0.1, Y1 + 0.7, wz - 0.215, { r: 0.4, cast: false });
+  shBox(scene, 0.03, 0.1, 0.03, 0x9aa0a4, wx + 0.06, Y1 + 0.72, wz - 0.215, { r: 0.4, cast: false });
+  shBox(scene, 0.2, 0.05, 0.02, 0xdfe3e6, wx, Y1 + 0.86, wz - 0.215, { r: 0.4, cast: false });
+  addCol(wx - 0.18, wx + 0.18, wz - 0.22, wz + 0.22, Y1, Y1 + 1.0);
+
+  /* ---- 벽걸이 에어컨 in the bedroom, over the head of the bed ---- */
+  var ax = -3.55,
+    ay = Y2 + 2.38,
+    az = -10.78;
+  shBox(scene, 0.92, 0.27, 0.2, 0xf7f7f4, ax, ay, az, { r: 0.35, cast: false });
+  shBox(scene, 0.88, 0.04, 0.02, 0xdfe1de, ax, ay + 0.03, az + 0.1, { r: 0.5, cast: false });
+  shBox(scene, 0.6, 0.02, 0.03, 0x9aa0a4, ax, ay + 0.18, az + 0.1, { r: 0.5, cast: false });
+  shBox(scene, 0.05, 0.012, 0.012, 0x3a86c6, ax + 0.36, ay + 0.19, az + 0.11, { r: 0.5, cast: false });
+  shBox(scene, 0.9, 0.03, 0.16, 0xe8ebe8, ax, ay - 0.02, az + 0.16, { r: 0.5, cast: false });
+
+  /* ---- 비데: the control panel on the side of the toilet, and the seat it sits on ---- */
+  shBox(scene, 0.09, 0.13, 0.16, 0xf4f5f2, 4.62, Y1 + 0.5, -10.5, { r: 0.4, cast: false });
+  for (var b = 0; b < 3; b++) shBox(scene, 0.02, 0.02, 0.02, [0x2f6aa8, 0xc0392b, 0x8a9094][b], 4.665, Y1 + 0.56 - b * 0.035, -10.52, { r: 0.5, cast: false });
+  shBox(scene, 0.34, 0.03, 0.42, 0xf7f8f6, 4.35, Y1 + 0.48, -10.52, { r: 0.5, cast: false });
+
+  /* ---- a pair of indoor slippers left by the entry, toes out ---- */
+  [[-1.15, -2.55, 0.25], [-0.92, -2.5, -0.2]].forEach(function (s) {
+    var g = grp(s[0], Y1 + 0.02, s[1], s[2]);
+    shBox(g, 0.1, 0.03, 0.24, 0xf4f0e6, 0, 0, 0, { r: 0.9, cast: false });
+    shBox(g, 0.09, 0.02, 0.11, 0xe3dccb, 0, 0.03, -0.05, { r: 0.9, cast: false });
+  });
+
+  /* ---- the wall clock and the tear-off calendar by the kitchen, both very Korean ---- */
+  var ct = ctex(300, 300, function (g, w, h) {
+    g.fillStyle = "#f7f4ec";
+    g.beginPath();
+    g.arc(w / 2, h / 2, w / 2 - 6, 0, 7);
+    g.fill();
+    g.strokeStyle = "#3a342c";
+    g.lineWidth = 8;
+    g.stroke();
+    for (var i = 0; i < 12; i++) {
+      var a = (i / 12) * Math.PI * 2;
+      g.strokeStyle = "#3a342c";
+      g.lineWidth = i % 3 === 0 ? 7 : 4;
+      g.beginPath();
+      g.moveTo(w / 2 + Math.cos(a) * (w / 2 - 22), h / 2 + Math.sin(a) * (w / 2 - 22));
+      g.lineTo(w / 2 + Math.cos(a) * (w / 2 - 40), h / 2 + Math.sin(a) * (w / 2 - 40));
+      g.stroke();
+    }
+    g.strokeStyle = "#2a2620";
+    g.lineWidth = 9;
+    g.beginPath();
+    g.moveTo(w / 2, h / 2);
+    g.lineTo(w / 2 + 46, h / 2 - 40);
+    g.stroke();
+    g.lineWidth = 6;
+    g.beginPath();
+    g.moveTo(w / 2, h / 2);
+    g.lineTo(w / 2 - 22, h / 2 + 62);
+    g.stroke();
+  });
+  var ck = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), new THREE.MeshStandardMaterial({ map: ct, roughness: 0.7 }));
+  ck.position.set(-0.85, Y1 + 1.85, -10.87);
+  scene.add(ck);
+})();
+
+/* =====================================================================
+   KITCHEN DETAIL PASS — stainless that reads stainless (not sky-blue), and
+   the door seams, handles and toe-kick a Korean kitchen unit actually has.
+   ===================================================================== */
+(function shKitchenDetail() {
+  var KZ2 = -10.55,
+    STEEL = new THREE.MeshStandardMaterial({ color: 0xb9bec2, roughness: 0.42, metalness: 0.25 }),
+    DOOR = new THREE.MeshStandardMaterial({ color: 0xf2eee5, roughness: 0.62 }),
+    SEAM = 0xc9c2b4;
+  /* clad the hood and its duct in matte stainless */
+  shBox(scene, 0.72, 0.16, 0.47, 0xb9bec2, -2.2, Y1 + 1.74, KZ2 - 0.05, { r: 0.35, m: 0.0, cast: false });
+  shBox(scene, 0.24, 0.62, 0.24, 0xb9bec2, -2.2, Y1 + 1.89, KZ2 - 0.12, { r: 0.35, m: 0.0, cast: false });
+  shBox(scene, 0.66, 0.02, 0.42, 0x8e9498, -2.2, Y1 + 1.73, KZ2 - 0.05, { r: 0.4, m: 0.0, cast: false });
+  /* base run: door seams, handles, toe-kick */
+  for (var i = 0; i <= 6; i++) {
+    var dx = -5.1 + i * 0.75;
+    shBox(scene, 0.012, 0.78, 0.012, SEAM, dx, Y1 + 0.04, KZ2 + 0.302, { r: 0.5, cast: false });
+  }
+  for (var h = 0; h < 6; h++) {
+    var hx = -5.1 + 0.375 + h * 0.75;
+    shBox(scene, 0.28, 0.018, 0.022, 0x9aa0a4, hx, Y1 + 0.72, KZ2 + 0.312, { r: 0.4, m: 0.5, cast: false });
+  }
+  shBox(scene, 4.5, 0.07, 0.05, 0x8e8578, -2.85, Y1 + 0.0, KZ2 + 0.28, { r: 0.5, cast: false });
+  /* the wall cabinet over the counter: two doors and a handle each */
+  shBox(scene, 0.012, 0.66, 0.012, SEAM, -1.0, Y1 + 1.52, KZ2 - 0.062, { r: 0.5, cast: false });
+  [-0.75, -1.25].forEach(function (hx2) {
+    shBox(scene, 0.02, 0.1, 0.02, 0x9aa0a4, hx2, Y1 + 1.55, KZ2 - 0.05, { r: 0.4, m: 0.5, cast: false });
+  });
+  /* a rice cooker that reads as a Korean one: dark lid, warm display */
+  shBox(scene, 0.3, 0.02, 0.28, 0x2b2f33, -4.62, Y1 + 1.06, KZ2, { r: 0.5, cast: false });
+  shBox(scene, 0.09, 0.03, 0.012, 0x16181b, -4.62, Y1 + 1.0, KZ2 + 0.142, { r: 0.5, cast: false });
+})();
+
+/* =====================================================================
+   BATHROOM PASS — Korean bathrooms are tiled to the ceiling and lit warm,
+   not a plaster box with a cool cast.
+   ===================================================================== */
+(function shBathPass() {
+  var T = M.tile2;
+  function wall(w, h, x, y, z, ry) {
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), T);
+    m.position.set(x, y, z);
+    m.rotation.y = ry;
+    m.receiveShadow = true;
+    scene.add(m);
+  }
+  wall(2.36, 2.3, 4.8, Y1 + 1.18, -10.85, 0); // back wall, behind the shower
+  wall(1.98, 2.3, 5.96, Y1 + 1.18, -9.86, -Math.PI / 2); // east wall
+  wall(2.36, 2.3, 4.8, Y1 + 1.18, -8.87, Math.PI); // wall facing the door
+  var bl = new THREE.PointLight(0xffeed2, 1.5, 6.5, 1.6);
+  bl.position.set(4.7, Y1 + 2.3, -9.7);
+  scene.add(bl);
+  /* a shower head and riser that look like the real thing */
+  shBox(scene, 0.03, 0.9, 0.03, 0xb9bec2, 5.6, Y1 + 1.35, -10.8, { r: 0.4, m: 0.4, cast: false });
+  var sh = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 16), new THREE.MeshStandardMaterial({ color: 0xc8cdd1, roughness: 0.35, metalness: 0.4 }));
+  sh.position.set(5.6, Y1 + 1.85, -10.68);
+  scene.add(sh);
+  shBox(scene, 0.03, 0.03, 0.16, 0xb9bec2, 5.6, Y1 + 1.85, -10.76, { r: 0.4, m: 0.4, cast: false });
 })();

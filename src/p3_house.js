@@ -163,7 +163,7 @@ bx(scene, 0.12, 0.09, 0.3, 0x2a4a8a, 0.9, Y1, -3.4, { r: 0.5 });
 const KZ = -10.55;
 // (fridge body is built hollow in p7_life.js; its collider is fridgeCol below)
 bx(scene, 4.5, 0.86, 0.6, 0xe8e3d8, -2.85, Y1, KZ - 0.0, { col: true, cast: true }); // base cabinets
-bx(scene, 4.55, 0.04, 0.64, 0x4b4f55, -2.85, Y1 + 0.86, KZ, { r: 0.4 });          // counter top
+bx(scene, 4.55, 0.04, 0.64, 0xe9e5db, -2.85, Y1 + 0.86, KZ, { r: 0.35 });         // quartz counter top
 bx(scene, 0.5, 0.02, 0.4, 0xaab2b8, -3.8, Y1 + 0.9, KZ, { r: 0.2 }); bx(scene, 0.03, 0.22, 0.03, M.steel, -3.8, Y1 + 0.9, KZ - 0.22);
 bx(scene, 0.62, 0.02, 0.5, 0x18191b, -2.2, Y1 + 0.9, KZ, { r: 0.3 });             // hob
 const burnerMat = new THREE.MeshStandardMaterial({ color: 0x223a66, emissive: 0x4aa3ff, emissiveIntensity: 0, roughness: 0.4 });

@@ -234,7 +234,36 @@ The scene is built from many small meshes. That is fine today, but per-object dr
 
 ## Credits
 
-Built on [three.js](https://threejs.org/) (MIT). All geometry, textures, music and voice lines are generated in code; there are no third-party assets or real people in the scene. Shop names such as 7-Eleven appear only as street set-dressing and imply no affiliation.
+Built on [three.js](https://threejs.org/) (MIT). All geometry, textures, music and voice lines are generated in code; there are no third-party assets or real people in the scene. The convenience store is set-dressed as CU, a Korean chain; the name is street dressing only and implies no affiliation.
+
+---
+
+## The Korean-aesthetic branch
+
+`korean-aesthetic` is a pass over the street shop and the house with one rule:
+a Korean would have to recognise each thing as theirs.
+
+**The shop.** The convenience store is now CU — purple and lime fascia, 서
+울집 앞 편의점 / 24시간 / 연중무휴 on the light box, a CU floor decal at the
+door. Inside: four glass-door drinks coolers holding 삼다수, 게토레이,
+포카리스웨트, 코카콜라, 칠성사이다, 참이슬, 카스, 바나나맛우유, 맥심 모카골드;
+four shelf runs a side with 신라면, 진라면, 불닭볶음면, 짜파게티, 햇반,
+스팸, 김, 새우깡, 허니버터칩, 월드콘, 투게더 and the rest, each facing
+carrying its own brand block and price tag. The 즉석라면 counter with its
+induction hob, pot and cup-noodle rack is at the back, next to the microwave
+and the hot-water tap. A purple 택배함 parcel locker stands on the pavement
+outside. The original sign had no rotation and sat behind the new shopfront,
+so it never faced the street — that is fixed.
+
+**The house.** Skirting board along every wall, a stand-alone 김치냉장고
+beside the kitchen, a rented 정수기 by the balcony door, a 벽걸이 에어컨 over
+the bedroom, a bidet panel on the toilet, slippers left at the entry, a wall
+clock over the kitchen, quartz worktop in place of the dark one, stainless
+(not sky-blue) hood and duct, door seams and handles on the kitchen run, and
+tile to the ceiling in the bathroom. The walls are papered a warm off-white
+and the ceiling white board, both with a little self-light, because the sky
+hemisphere can only give them the cool end of its gradient and the whole
+interior used to read grey.
 
 ---
 
