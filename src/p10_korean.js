@@ -560,3 +560,128 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
     B(scene, 2.0, 1.9, 0.7, 0x1f2428, cx - 4.6, FLOOR + 0.95, 20.2);
   })();
 })();
+
+/* =====================================================================
+   The last three shops get their trade's furniture, and every shop on
+   the street gets a ceiling with strip lights - without one the sun
+   poured straight in and the whole interior read as flat white.
+   ===================================================================== */
+(function shShopsFinal() {
+  var F = 0.12;
+  function B(p, w, h, d, c, x, y, z, o) { return shBox(p, w, h, d, c, x, y, z, o || { r: 0.7 }); }
+  function R(p, r, h, c, x, y, z, seg) {
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg || 16), mat(c, 0.6));
+    m.position.set(x, y, z); m.castShadow = true; p.add(m); return m;
+  }
+
+  /* ---------- 카페 · 겨울: espresso bar, pastry case, three tables ---------- */
+  (function cafe2() {
+    var cx = 0.2;
+    /* the bar along the back, with the machine on it */
+    B(scene, 5.2, 1.0, 0.8, 0x3b2c22, cx - 1.4, F + 0.5, 19.2);
+    B(scene, 5.4, 0.07, 0.9, 0xe9e5db, cx - 1.4, F + 1.04, 19.2);
+    B(scene, 1.1, 0.55, 0.55, 0x9aa0a6, cx - 2.4, F + 1.35, 19.2, { r: 0.35, cast: true });
+    B(scene, 1.12, 0.1, 0.57, 0x22262a, cx - 2.4, F + 1.66, 19.2, { r: 0.4, cast: false });
+    for (var g2 = 0; g2 < 2; g2++) R(scene, 0.07, 0.16, 0x1c1f22, cx - 2.72 + g2 * 0.62, F + 1.16, 19.5, 10);
+    /* pastry case with shelves of cake */
+    B(scene, 1.5, 0.9, 0.7, 0xdfe6ea, cx + 0.7, F + 1.55, 19.2, { r: 0.2 });
+    for (var pr = 0; pr < 2; pr++) for (var pc = 0; pc < 4; pc++)
+      B(scene, 0.22, 0.12, 0.22, [0xd9b382, 0x8a5a3c, 0xe8d8c0, 0xb87a5a][(pr + pc) % 4], cx + 0.2 + pc * 0.34, F + 1.28 + pr * 0.32, 19.2, { r: 0.6, cast: false });
+    /* menu board */
+    B(scene, 2.6, 1.2, 0.06, 0x1d1a17, cx - 3.2, F + 2.15, 19.6);
+    /* three tables with two chairs each */
+    for (var i = 0; i < 3; i++) {
+      var tx = cx - 3.0 + i * 2.9, tz = 15.0 + (i % 2) * 1.8;
+      R(scene, 0.42, 0.06, 0x6b4a2a, tx, F + 0.74, tz);
+      R(scene, 0.05, 0.72, 0x2b2f33, tx, F + 0.36, tz, 10);
+      for (var s = 0; s < 2; s++) {
+        var cxx = tx + (s ? 0.72 : -0.72);
+        B(scene, 0.38, 0.05, 0.38, 0x8a6a4a, cxx, F + 0.44, tz, { r: 0.3 });
+        B(scene, 0.38, 0.5, 0.05, 0x8a6a4a, cxx + (s ? 0.18 : -0.18), F + 0.7, tz, { r: 0.3, cast: false });
+      }
+      /* pendant lamp over the table */
+      B(scene, 0.26, 0.16, 0.26, 0x22262a, tx, F + 2.05, tz, { r: 0.5, cast: false });
+    }
+    B(scene, 1.6, 2.0, 0.35, 0x33271f, cx + 4.4, F + 1.0, 17.4);
+  })();
+
+  /* ---------- 치킨: fryers, the display case, beer fridge, tables ---------- */
+  (function chicken2() {
+    var cx = 28.2;
+    B(scene, 4.4, 0.95, 0.8, 0x8d9296, cx - 1.6, F + 0.48, 19.0, { r: 0.25, cast: true });
+    B(scene, 4.6, 0.07, 0.9, 0xb9bec2, cx - 1.6, F + 0.99, 19.0);
+    for (var f2 = 0; f2 < 3; f2++) {
+      B(scene, 0.62, 0.42, 0.52, 0x6f7477, cx - 2.9 + f2 * 0.9, F + 1.24, 19.0, { r: 0.3 });
+      R(scene, 0.19, 0.05, 0x2a2c2e, cx - 2.9 + f2 * 0.9, F + 1.47, 19.0, 12);
+    }
+    /* heated display case with chicken in it */
+    B(scene, 1.9, 1.0, 0.75, 0xdfe6ea, cx + 2.2, F + 1.5, 19.0, { r: 0.15 });
+    for (var k2 = 0; k2 < 6; k2++)
+      B(scene, 0.24, 0.16, 0.24, [0xc98a3a, 0xd9a04a, 0xb87a2a][k2 % 3], cx + 1.5 + (k2 % 3) * 0.34, F + 1.3 + Math.floor(k2 / 3) * 0.3, 19.0, { r: 0.7, cast: false });
+    /* menu board with the prices */
+    B(scene, 3.0, 1.1, 0.06, 0xe0a21a, cx - 3.0, F + 2.1, 19.5);
+    /* beer fridge */
+    B(scene, 1.0, 1.9, 0.7, 0x1f2428, cx + 4.4, F + 0.95, 18.4);
+    /* four tables with stools */
+    for (var i = 0; i < 4; i++) {
+      var tx = cx - 3.6 + (i % 2) * 3.4, tz = 14.6 + Math.floor(i / 2) * 2.6;
+      B(scene, 1.1, 0.72, 1.1, 0xc9a06a, tx, F + 0.36, tz);
+      B(scene, 1.2, 0.06, 1.2, 0x8a6a4a, tx, F + 0.75, tz);
+      for (var s = 0; s < 2; s++) {
+        var sz = tz + (s ? 0.95 : -0.95);
+        B(scene, 0.36, 0.06, 0.36, 0x2b2f33, tx, F + 0.45, sz, { r: 0.3 });
+        B(scene, 0.05, 0.42, 0.05, 0x2b2f33, tx, F + 0.22, sz, { r: 0.3, cast: false });
+      }
+      R(scene, 0.09, 0.24, 0x2f7a3a, tx + 0.3, F + 0.9, tz - 0.2, 10);
+    }
+  })();
+
+  /* ---------- 분식: tteokbokki pan, the snack case, counter stools ---------- */
+  (function bunsik2() {
+    var cx = -36.8;
+    /* the long counter with a glass case on it */
+    B(scene, 6.0, 0.95, 0.85, 0xd8dde0, cx, F + 0.48, 17.2, { r: 0.3, cast: true });
+    B(scene, 6.2, 0.07, 0.95, 0xe9e5db, cx, F + 0.99, 17.2);
+    B(scene, 4.4, 0.6, 0.7, 0xdfe6ea, cx - 0.6, F + 1.32, 17.2, { r: 0.15 });
+    /* fried snacks and kimbap in the case */
+    for (var k3 = 0; k3 < 10; k3++)
+      B(scene, 0.2, 0.1, 0.2, [0xc98a3a, 0x7a9a4a, 0xd9a04a][k3 % 3], cx - 2.4 + k3 * 0.4, F + 1.18, 17.2, { r: 0.6, cast: false });
+    for (var k4 = 0; k4 < 8; k4++)
+      R(scene, 0.06, 0.05, 0x2b2f33, cx - 2.0 + k4 * 0.36, F + 1.52, 17.2, 10);
+    /* the tteokbokki pan at the back, with its red sauce */
+    B(scene, 1.5, 0.55, 0.9, 0x6f7477, cx + 3.0, F + 0.28, 19.4, { r: 0.3 });
+    B(scene, 1.35, 0.12, 0.78, 0xb03a22, cx + 3.0, F + 0.58, 19.4, { r: 0.5, cast: false });
+    for (var t3 = 0; t3 < 8; t3++) R(scene, 0.05, 0.16, 0xe8dcc0, cx + 2.5 + (t3 % 4) * 0.32, F + 0.66, 19.3 + Math.floor(t3 / 4) * 0.28, 8);
+    /* menu board and a drink fridge */
+    B(scene, 2.8, 1.0, 0.06, 0xc9372c, cx - 2.6, F + 2.1, 19.7);
+    B(scene, 0.95, 1.8, 0.7, 0x1f2428, cx + 4.6, F + 0.9, 16.4);
+    /* four stools at the counter */
+    for (var s2 = 0; s2 < 4; s2++) {
+      var sx = cx - 2.1 + s2 * 1.4;
+      R(scene, 0.19, 0.06, 0x2b2f33, sx, F + 0.66, 15.9, 14);
+      R(scene, 0.04, 0.62, 0x2b2f33, sx, F + 0.33, 15.9, 10);
+    }
+  })();
+
+  /* ---------- a ceiling and strip lights for every shop ---------- */
+  var RANGES = [
+    [-60, -44], [-43.6, -30], [-29.6, -18], [-17.6, -6], [-5.6, 6],
+    [6.4, 22], [22.4, 34], [34.4, 46], [46.4, 60]
+  ];
+  var ceilM = mat(0x4a463f, 0.95);
+  var lampM = new THREE.MeshStandardMaterial({ color: 0xfff4e0, emissive: 0xfff1d8, emissiveIntensity: 1.15, roughness: 0.4 });
+  RANGES.forEach(function (r) {
+    var x0 = r[0] + 0.15, x1 = r[1] - 0.15, w = x1 - x0;
+    var c = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, 12.2), ceilM);
+    c.position.set((x0 + x1) / 2, 3.08, 18.6);
+    c.receiveShadow = true; scene.add(c);
+    var n = Math.max(2, Math.round(w / 4.2));
+    for (var i = 0; i < n; i++) {
+      var lx = x0 + w * ((i + 0.5) / n);
+      var lp = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.06, 0.26), lampM);
+      lp.position.set(lx, 3.0, 18.4); scene.add(lp);
+      var lp2 = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.06, 0.26), lampM);
+      lp2.position.set(lx, 3.0, 14.4); scene.add(lp2);
+    }
+  });
+})();
