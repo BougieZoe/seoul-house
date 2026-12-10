@@ -685,3 +685,164 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
     }
   });
 })();
+
+/* =====================================================================
+   What 시경 아저씨's house would have in it: a grand piano he actually
+   plays, the whisky and wine corner, records and a chair to listen in,
+   and a kitchen dressed for someone who cooks for a living.
+   ===================================================================== */
+(function shSikyung() {
+  function bx2(p, w, h, d, c, x, y, z, o) { return shBox(p, w, h, d, c, x, y, z, o || { r: 0.6 }); }
+  function cyl2(p, r1, r2, h, c, x, y, z, seg, o) {
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg || 16), mat(c, (o && o.rough) || 0.5, o || {}));
+    m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; p.add(m); return m;
+  }
+
+  /* ---------------- the grand piano ---------------- */
+  var PX = -4.05, PZ = -4.35, PY = Y1;
+  var piano = grp(PX, PY, PZ, 0.85);
+  var black = 0x14161a, ivory = 0xf3efe4;
+  var gloss = mat(black, 0.18, { metalness: 0.25 });
+  /* body: straight case plus the curved tail */
+  var caseM = new THREE.Mesh(new THREE.BoxGeometry(1.46, 0.34, 1.15), gloss);
+  caseM.position.set(0, 0.78, 0.18); caseM.castShadow = true; piano.add(caseM);
+  var tail = new THREE.Mesh(new THREE.CylinderGeometry(0.73, 0.73, 0.34, 26, 1, false, 0, Math.PI), gloss);
+  tail.rotation.y = Math.PI / 2; tail.position.set(0, 0.78, -0.42); tail.castShadow = true; piano.add(tail);
+  /* the open lid and the stick that holds it */
+  var lid = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.035, 1.9), gloss);
+  lid.position.set(0, 0.98, -0.12); lid.castShadow = true;
+  lid.rotation.z = -0.42; lid.position.x = -0.12; lid.position.y = 1.06; piano.add(lid);
+  bx2(piano, 0.03, 0.55, 0.03, 0x2a2c30, 0.52, 1.12, -0.5, { r: 0.4, cast: false });
+  /* the keyboard: white keys, black keys, a music desk */
+  bx2(piano, 1.32, 0.05, 0.22, ivory, 0, 0.8, 0.86, { r: 0.4, cast: false });
+  for (var bk = 0; bk < 14; bk++) {
+    var bxk = -0.6 + bk * 0.092;
+    if (bk % 7 === 2 || bk % 7 === 6) continue;
+    bx2(piano, 0.045, 0.035, 0.13, black, bxk, 0.83, 0.82, { r: 0.3, cast: false });
+  }
+  bx2(piano, 1.1, 0.03, 0.02, 0x1a1c20, 0, 0.8, 0.99, { r: 0.4, cast: false });
+  bx2(piano, 1.0, 0.28, 0.03, 0x1a1c20, 0, 1.0, 0.5, { r: 0.4, cast: false });
+  /* three legs, the pedals, and the bench */
+  for (var lg = 0; lg < 3; lg++) {
+    var la = lg * 2.1 + 0.5;
+    cyl2(piano, 0.055, 0.05, 0.78, 0x1a1c20, Math.cos(la) * 0.52, 0.39, Math.sin(la) * 0.52 + 0.05, 10);
+  }
+  bx2(piano, 0.3, 0.05, 0.16, 0xb08a3c, 0, 0.22, 0.72, { r: 0.4, cast: false });
+  var bench = grp(PX + Math.sin(0.85) * 1.35, PY, PZ + Math.cos(0.85) * 1.35, 0.85);
+  bx2(bench, 0.92, 0.09, 0.42, 0x2a2320, 0, 0.47, 0);
+  bx2(bench, 0.88, 0.07, 0.38, 0x3b2c22, 0, 0.52, 0);
+  for (var bl = 0; bl < 4; bl++) bx2(bench, 0.05, 0.44, 0.05, 0x1a1c20, (bl % 2 ? 0.38 : -0.38), 0.22, (bl < 2 ? 0.15 : -0.15), { r: 0.3, cast: false });
+  /* a rug so it does not sit on bare floor, and a lamp to read music by */
+  bx2(scene, 2.9, 0.015, 2.4, 0x6b5a4a, PX, PY + 0.012, PZ - 0.2, { r: 1, cast: false });
+  cyl2(scene, 0.14, 0.16, 0.03, 0x2a2320, PX + 1.5, PY + 0.02, PZ + 0.9, 14, { cast: false });
+  cyl2(scene, 0.02, 0.02, 1.5, 0x2a2320, PX + 1.5, PY + 0.76, PZ + 0.9, 8, { cast: false });
+  var shade = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.2, 0.22, 16, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xfff0d2, emissive: 0xffe6b8, emissiveIntensity: 0.5, side: THREE.DoubleSide, roughness: 0.7 }));
+  shade.position.set(PX + 1.5, PY + 1.56, PZ + 0.9); scene.add(shade);
+  addCol(PX - 0.85, PX + 0.85, PZ - 1.1, PZ + 0.6, 0, 1.1);
+  addInteract({
+    pos: V(PX, 1.0, PZ + 0.4), r: 1.7,
+    label: function () { return "钢琴 · 弹一首"; },
+    act: function () { S.piano = !S.piano; sfx("click"); }
+  });
+
+  /* ---------------- the whisky and wine corner ---------------- */
+  var BX = -5.35, BZ = -3.9;
+  bx2(scene, 0.5, 0.92, 2.0, 0x2e241c, BX, Y1 + 0.46, BZ);
+  bx2(scene, 0.56, 0.05, 2.08, 0xd9d2c4, BX, Y1 + 0.95, BZ);
+  bx2(scene, 0.04, 0.3, 0.9, 0x1f2428, BX - 0.26, Y1 + 1.15, BZ + 0.3, { r: 0.3, cast: false });
+  var bottleC = [0x8a5a1a, 0x6b3a12, 0x3a4a2a, 0xd9c9a0, 0x8a2a1a, 0x2a3a4a];
+  for (var i = 0; i < 9; i++) {
+    var hgt = 0.24 + (i % 3) * 0.06;
+    cyl2(scene, 0.038, 0.042, hgt, bottleC[i % 6], BX - 0.02 + (i % 3) * 0.1 - 0.1, Y1 + 0.98 + hgt / 2, BZ - 0.85 + Math.floor(i / 3) * 0.62, 12, { rough: 0.25 });
+    cyl2(scene, 0.014, 0.014, 0.06, 0x2a2a2a, BX - 0.02 + (i % 3) * 0.1 - 0.1, Y1 + 0.98 + hgt + 0.03, BZ - 0.85 + Math.floor(i / 3) * 0.62, 8, { rough: 0.6, cast: false });
+  }
+  for (var gl = 0; gl < 4; gl++) cyl2(scene, 0.032, 0.026, 0.09, 0xe8f0f4, BX + 0.16, Y1 + 1.03, BZ + 0.42 + gl * 0.13, 12, { rough: 0.1 });
+  cyl2(scene, 0.11, 0.13, 0.02, 0x8a6a3a, BX + 0.1, Y1 + 0.98, BZ + 0.6, 18, { cast: false });
+  addCol(BX - 0.32, BX + 0.32, BZ - 1.05, BZ + 1.05, 0, 1.2);
+
+  /* ---------------- records, speakers, one good chair ---------------- */
+  var RX = 4.35, RZ = -5.2;
+  bx2(scene, 0.55, 0.62, 1.5, 0x3b2c22, RX, Y1 + 0.31, RZ);
+  bx2(scene, 0.6, 0.05, 1.6, 0x2a2320, RX, Y1 + 0.65, RZ);
+  /* turntable */
+  bx2(scene, 0.42, 0.09, 0.42, 0x1a1c20, RX, Y1 + 0.72, RZ - 0.2, { r: 0.3 });
+  var disc = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.012, 24), mat(0x0d0e10, 0.35));
+  disc.position.set(RX, Y1 + 0.78, RZ - 0.2); scene.add(disc);
+  cyl2(scene, 0.012, 0.012, 0.16, 0xb9bec2, RX + 0.16, Y1 + 0.79, RZ - 0.2, 8, { cast: false });
+  /* two floor speakers */
+  for (var sp = 0; sp < 2; sp++) {
+    var sz2 = RZ + 0.62 + sp * 0.0;
+    bx2(scene, 0.3, 1.05, 0.32, 0x1f1a16, RX - 0.1, Y1 + 0.53, RZ + 0.95 + sp * 0.0, { r: 0.3 });
+    bx2(scene, 0.26, 0.9, 0.02, 0x33302c, RX - 0.26, Y1 + 0.53, RZ + 0.95, { r: 0.4, cast: false });
+  }
+  /* the listening chair, angled at the speakers */
+  var chair = grp(RX - 1.9, Y1, RZ + 0.35, -0.5);
+  bx2(chair, 0.78, 0.34, 0.76, 0x6b4a3a, 0, 0.34, 0);
+  bx2(chair, 0.78, 0.62, 0.16, 0x6b4a3a, 0, 0.78, -0.32);
+  bx2(chair, 0.16, 0.34, 0.7, 0x6b4a3a, -0.33, 0.52, 0);
+  bx2(chair, 0.16, 0.34, 0.7, 0x6b4a3a, 0.33, 0.52, 0);
+  for (var cl = 0; cl < 4; cl++) bx2(chair, 0.05, 0.18, 0.05, 0x2a2320, (cl % 2 ? 0.3 : -0.3), 0.09, (cl < 2 ? 0.3 : -0.3), { r: 0.3, cast: false });
+  addCol(RX - 0.5, RX + 0.35, RZ - 0.8, RZ + 1.1, 0, 1.1);
+
+  /* ---------------- books, and the kitchen dressed ---------------- */
+  /* an open bookcase: back board, sides, top, and the shelves inside */
+  bx2(scene, 0.06, 2.1, 2.4, 0x4a382a, -5.66, Y1 + 1.05, -6.9);
+  bx2(scene, 0.34, 0.06, 2.4, 0x4a382a, -5.55, Y1 + 2.1, -6.9);
+  bx2(scene, 0.34, 0.06, 2.4, 0x4a382a, -5.55, Y1 + 0.03, -6.9);
+  bx2(scene, 0.34, 2.1, 0.06, 0x4a382a, -5.55, Y1 + 1.05, -8.07);
+  bx2(scene, 0.34, 2.1, 0.06, 0x4a382a, -5.55, Y1 + 1.05, -5.73);
+  var bookC = [0x8a3a2a, 0x2a4a6a, 0xd9c9a0, 0x3a5a3a, 0x6a4a2a, 0x1f2428, 0xb08a3c];
+  for (var sh = 0; sh < 5; sh++) {
+    bx2(scene, 0.3, 0.04, 2.2, 0x2e241c, -5.55, Y1 + 0.5 + sh * 0.38, -6.9, { cast: false });
+    var run = -7.9;
+    while (run < -5.95) {
+      var bw = 0.05 + Math.random() * 0.06, bh = 0.22 + Math.random() * 0.08;
+      bx2(scene, 0.22, bh, bw, bookC[Math.abs(sh + Math.floor(run * 10)) % 7], -5.55, Y1 + 0.52 + sh * 0.38 + bh / 2, run, { r: 0.85, cast: false });
+      run += bw + 0.012;
+    }
+  }
+  addCol(-5.75, -5.35, -8.2, -5.6, 0, 2.2);
+  /* a knife block and a hanging pan rail, for someone who actually cooks */
+  bx2(scene, 0.16, 0.24, 0.12, 0x3b2c22, 4.3, Y1 + 0.98, -9.95, { r: 0.4 });
+  for (var kn = 0; kn < 4; kn++) bx2(scene, 0.012, 0.2, 0.03, 0xb9bec2, 4.26 + kn * 0.03, Y1 + 1.12, -9.95, { r: 0.3, cast: false });
+  bx2(scene, 0.9, 0.03, 0.03, 0x8d9296, 3.9, Y1 + 1.85, -10.3, { r: 0.4, cast: false });
+  for (var pn = 0; pn < 3; pn++) {
+    cyl2(scene, 0.1 - pn * 0.015, 0.09 - pn * 0.015, 0.11, 0x8d9296, 3.6 + pn * 0.32, Y1 + 1.72, -10.3, 14, { rough: 0.35, metalness: 0.6 });
+  }
+})();
+
+/* =====================================================================
+   Korean shopfront cues: every sign gets a wood frame (현판) like a real
+   Seoul storefront, and a brass door bell you can ring on the way in.
+   ===================================================================== */
+(function shKoreanSigns() {
+  var wood = mat(0x5a3a22, 0.85);
+  var brass = mat(0xc9a227, 0.3, { metalness: 0.8 });
+  var SH = [
+    [-60, -44, "세탁소"], [-43.6, -30, "분식"], [-29.6, -18, "약국"],
+    [-17.6, -6, "미용실"], [-5.6, 6, "카페 · 겨울"], [6.4, 22, "24시 편의점"],
+    [22.4, 34, "치킨"], [34.4, 46, "부동산"], [46.4, 60, "고깃집"]
+  ];
+  SH.forEach(function (s) {
+    var cx = (s[0] + s[1]) / 2;
+    var w = Math.min(s[1] - s[0] - 1.2, 6);
+    /* the wood frame sits just proud of the sign, four rails */
+    var y = 3.55, z = 12.5;
+    shBox(scene, w + 0.24, 0.1, 0.07, 0x5a3a22, cx, y + 0.8, z, { r: 0.5, cast: false });
+    shBox(scene, w + 0.24, 0.1, 0.07, 0x5a3a22, cx, y - 0.8, z, { r: 0.5, cast: false });
+    shBox(scene, 0.1, 1.7, 0.07, 0x5a3a22, cx - w / 2 - 0.07, y, z, { r: 0.5, cast: false });
+    shBox(scene, 0.1, 1.7, 0.07, 0x5a3a22, cx + w / 2 + 0.07, y, z, { r: 0.5, cast: false });
+    /* a brass bell on the door frame, and the thing that makes it ring */
+    var bx = cx + 0.78;
+    var bell = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), brass);
+    bell.position.set(bx, 2.25, 12.44); scene.add(bell);
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.09), brass);
+    arm.position.set(bx, 2.32, 12.48); scene.add(arm);
+    addInteract({
+      pos: V(bx, 2.2, 12.3), r: 1.5,
+      label: function () { return s[2] + " · 推门进去"; },
+      act: function () { sfx("click"); }
+    });
+  });
+})();
