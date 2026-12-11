@@ -51,6 +51,7 @@ const D = {
   ondol_off: ['Turn off floor heating', '온돌 끄기', '关闭地暖', 'オンドルを切る'], ondol_on: ['Turn on floor heating (온돌)', '온돌 켜기', '打开地暖 (온돌)', 'オンドルをつける'],
   ondol_t1: ['The floor slowly warms up.', '바닥이 서서히 따뜻해져요.', '地板慢慢暖起来。', '床がゆっくり温まる。'], ondol_t0: ['Floor heating off.', '온돌을 껐어요.', '地暖关了。', 'オンドルを切った。'],
   fr_open: ['Open the fridge', '냉장고 열기', '开冰箱', '冷蔵庫を開ける'], fr_close: ['Close the fridge', '냉장고 닫기', '关冰箱', '冷蔵庫を閉める'],
+  cab_open: ['Open the cabinet', '\uCC2C\uC7A5 \uC5F4\uAE30', '\u6253\u5F00\u67DC\u5B50', '\u53F0\u6240\u3092\u958B\u3051\u308B'], cab_close: ['Close the cabinet', '\uCC2C\uC7A5 \uB2EB\uAE30', '\u5173\u4E0A\u67DC\u5B50', '\u53F0\u6240\u3092\u9589\u3081\u308B'],
   fr_t: ['Kimchi, eggs, milk and half a bottle of soju.', '김치, 계란, 우유, 그리고 소주 반 병.', '泡菜、鸡蛋、牛奶、半瓶烧酒。', 'キムチ、卵、牛乳、焼酎が半分。'],
   cup_take: ['Take a pack of ramyeon', '라면 한 봉지 꺼내기', '拿一包辛拉面', 'ラーメンを一袋取る'], cup_have: ['There is another pack in here', '찬장에 한 봉지 더 있어요', '柜子里还有一包', '棚にもう一袋ある'],
   cup_t1: ['Got a pack of ramyeon. Head to the stove.', '라면을 꺼냈어요. 가스레인지로 가요.', '拿到一包辛拉面。去灶台。', 'ラーメンを手に入れた。コンロへ。'], cup_t2: ['Cook the one in your hand first.', '들고 있는 것부터 끓여요.', '先把手里这包煮了。', '持っている分を先に作ろう。'],

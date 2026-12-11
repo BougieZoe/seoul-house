@@ -133,7 +133,7 @@ function stairs(x0, x1, zS, zE, yS, yE, n, base) {
 }
 stairs(3.7, 5.8, -2.4, -8.6, Y1, Y2, 16, 0); stairs(-5.8, -3.7, -2.4, -8.6, Y2, Y3, 16, Y2);
 function handrail(x, zS, yS, zE, yE) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 1), M.frame); const a = new THREE.Vector3(x, yS + 0.95, zS), b = new THREE.Vector3(x, yE + 0.95, zE); r.position.copy(a).add(b).multiplyScalar(0.5); r.scale.z = a.distanceTo(b); r.lookAt(b); scene.add(r); }
-handrail(3.78, -2.4, Y1, -8.6, Y2); handrail(-3.78, -2.4, Y2, -8.6, Y3);
+/* handrails removed: they read as floating bars over the void */
 addCol(3.6, 3.72, -8.6, -3.4, 0, 3.2); addCol(3.6, 3.72, -8.6, -2.2, Y2, Y2 + 1.1);
 addCol(-3.72, -3.6, -8.6, -3.4, Y2, Y3 + 0.95); addCol(-3.72, -3.6, -3.4, -2.2, Y3, Y3 + 0.95); addCol(-5.8, -3.6, -2.3, -2.1, Y3, Y3 + 0.95);
 
@@ -162,7 +162,67 @@ bx(scene, 0.12, 0.09, 0.3, 0x2a4a8a, 0.9, Y1, -3.4, { r: 0.5 });
 // kitchen run on the north wall
 const KZ = -10.55;
 // (fridge body is built hollow in p7_life.js; its collider is fridgeCol below)
-bx(scene, 4.5, 0.86, 0.6, 0xe8e3d8, -2.85, Y1, KZ - 0.0, { col: true, cast: true }); // base cabinets
+/* base cabinets, rebuilt hollow: four doors that swing open onto the
+   things a Korean kitchen actually keeps in them */
+const CAB = { n: 4, open: [false, false, false, false], doors: [], near: -1 };
+const CABX0 = -5.1, CABX1 = -0.6, CABW = CABX1 - CABX0;
+bx(scene, CABW, 0.86, 0.04, 0xe8e3d8, -2.85, Y1, KZ - 0.28);
+bx(scene, 0.04, 0.86, 0.6, 0xe8e3d8, CABX0 + 0.02, Y1, KZ);
+bx(scene, 0.04, 0.86, 0.6, 0xe8e3d8, CABX1 - 0.02, Y1, KZ);
+bx(scene, CABW, 0.04, 0.6, 0xe8e3d8, -2.85, Y1, KZ);
+bx(scene, CABW, 0.05, 0.6, 0xe8e3d8, -2.85, Y1 + 0.81, KZ);
+bx(scene, CABW - 0.06, 0.03, 0.54, 0xded7c9, -2.85, Y1 + 0.43, KZ);
+addCol(CABX0, CABX1, KZ - 0.3, KZ + 0.3, 0, 0.9);
+{
+  const porc = cm(0xf4f2ec, 0.35), steel = cm(0x9aa2a8, 0.3), clay = cm(0x8a5a2a, 0.6), red = cm(0xb03a22, 0.45);
+  for (let s = 0; s < 2; s++) {
+    const yy = Y1 + (s ? 0.47 : 0.06);
+    for (let i = 0; i < 5; i++) cyl(0.085, 0.085, 0.028, porc, CABX0 + 0.42 + i * 0.155, yy + 0.01, KZ + 0.02, { seg: 14, cast: false });
+    cyl(0.1, 0.1, 0.05, porc, CABX0 + 0.45, yy + 0.09, KZ + 0.02, { seg: 16 });
+    cyl(0.09, 0.09, 0.05, porc, CABX0 + 0.45, yy + 0.15, KZ + 0.02, { seg: 16 });
+    cyl(0.11, 0.11, 0.09, steel, CABX0 + 1.5, yy + 0.05, KZ + 0.02, { seg: 16 });
+    cyl(0.1, 0.1, 0.1, steel, CABX0 + 1.75, yy + 0.05, KZ + 0.02, { seg: 16 });
+    bx(scene, 0.16, 0.2, 0.16, 0xdfd9cc, CABX0 + 2.3, yy + 0.02, KZ + 0.02);
+    bx(scene, 0.14, 0.12, 0.14, clay, CABX0 + 2.52, yy + 0.02, KZ + 0.02);
+    cyl(0.065, 0.065, 0.16, red, CABX0 + 3.08, yy + 0.01, KZ + 0.02, { seg: 12 });
+    bx(scene, 0.2, 0.16, 0.2, 0xdfe4e8, CABX0 + 3.55, yy + 0.02, KZ + 0.02);
+    bx(scene, 0.18, 0.1, 0.18, 0x3a6ab0, CABX0 + 3.85, yy + 0.02, KZ + 0.02);
+    bx(scene, 0.22, 0.14, 0.22, 0x2a2c2e, CABX0 + 4.2, yy + 0.02, KZ + 0.02);
+  }
+}
+bx(scene, CABW, 0.06, 0.03, 0xc9c3b6, -2.85, Y1, KZ + 0.28);
+for (let i = 0; i < CAB.n; i++) {
+  const w = CABW / CAB.n;
+  const g = new THREE.Group();
+  g.position.set(CABX0 + w * i + 0.01, Y1 + 0.03, KZ + 0.3);
+  scene.add(g);
+  box(w - 0.02, 0.78, 0.035, cm(0xe8e3d8, 0.5), (w - 0.02) / 2, 0.0, 0, { parent: g, cast: false });
+  box(0.028, 0.11, 0.028, M.steel, w - 0.1, 0.62, 0.035, { parent: g, cast: false });
+  CAB.doors.push(g);
+}
+window.addEventListener("keydown", (ev) => {
+  if (ev.key !== "e" && ev.key !== "E") return;
+  const P0 = window.__seoul && window.__seoul.P;
+  if (!P0 || Math.abs(P0.y - Y1) > 1.2) return;
+  if (P0.z < KZ + 0.15 || P0.z > KZ + 1.2) return;
+  let best = 0.75, which = -1;
+  for (let i = 0; i < CAB.n; i++) {
+    const cx = CABX0 + (CABW / CAB.n) * (i + 0.5);
+    const d = Math.abs(P0.x - cx);
+    if (d < best) { best = d; which = i; }
+  }
+  if (which < 0) return;
+  CAB.open[which] = !CAB.open[which];
+  sfx("click");
+  ev.stopImmediatePropagation();
+}, true);
+TICKERS.push((dt) => {
+  for (let i = 0; i < CAB.n; i++) {
+    const target = CAB.open[i] ? -1.5 : 0;
+    const g = CAB.doors[i];
+    g.rotation.y += (target - g.rotation.y) * Math.min(1, dt * 9);
+  }
+});
 bx(scene, 4.55, 0.04, 0.64, 0xe9e5db, -2.85, Y1 + 0.86, KZ, { r: 0.35 });         // quartz counter top
 bx(scene, 0.5, 0.02, 0.4, 0xaab2b8, -3.8, Y1 + 0.9, KZ, { r: 0.2 }); bx(scene, 0.03, 0.22, 0.03, M.steel, -3.8, Y1 + 0.9, KZ - 0.22);
 bx(scene, 0.62, 0.02, 0.5, 0x18191b, -2.2, Y1 + 0.9, KZ, { r: 0.3 });             // hob
@@ -212,9 +272,12 @@ const tvMat = new THREE.ShaderMaterial({
     #include <colorspace_fragment>
 }`,
 });
-bx(scene, 1.4, 0.8, 0.05, 0x111214, 1.6, Y1 + 0.9, -10.82, { r: 0.4 });
-const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.7), tvMat); tvScreen.position.set(1.6, Y1 + 1.3, -10.79); scene.add(tvScreen);
-bx(scene, 0.04, 0.4, 0.2, 0x222222, 1.6, Y1 + 0.5, -10.7);
+/* a slim wall-mounted set like the ones in Korean flats: thin bezel,
+   panel flush to the wall, soundbar under it, no chunky stand */
+bx(scene, 1.72, 0.96, 0.035, 0x14161a, 1.6, Y1 + 0.86, -10.84, { r: 0.25 });
+const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 0.9), tvMat); tvScreen.position.set(1.6, Y1 + 1.34, -10.815); scene.add(tvScreen);
+bx(scene, 1.24, 0.075, 0.085, 0x1b1d20, 1.6, Y1 + 0.70, -10.79, { r: 0.35 });
+bx(scene, 0.06, 0.12, 0.05, 0x2a2c30, 1.6, Y1 + 0.78, -10.86, { r: 0.4 });
 // floor lamp, plant
 { cyl(0.02, 0.02, 1.5, M.dark, 3.15, Y1, -6.0, { cast: false }); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.26, 14, 1, true), new THREE.MeshStandardMaterial({ color: 0xf1e3c4, emissive: 0xffc980, emissiveIntensity: 0.0, side: THREE.DoubleSide })); sh.position.set(3.15, Y1 + 1.55, -6.0); scene.add(sh); NIGHT_HOOKS.push((n) => { sh.material.emissiveIntensity = (S.f1 ?? n > 0.4) ? 0.9 : 0.05; }); }
 cyl(0.2, 0.15, 0.4, cm(0xb4623c), 0.2, Y1, -10.4, { cast: false }); sph(0.38, cm(0x3f7d46, 0.9), 0.2, Y1 + 0.35, -10.4, { seg: 8 });
@@ -252,7 +315,7 @@ bx(scene, 0.14, 0.2, 0.14, 0x333333, -1.0, Y2 + 0.5, -10.65); const ls = new THR
 bx(scene, 2.4, 0.02, 1.8, 0xb9c2a8, 0.4, Y2 + 0.014, -8.4, { r: 1 });
 bx(scene, 1.4, 0.04, 0.7, 0xd6b88e, 2.7, Y2 + 0.74, -10.45, { col: false }); bx(scene, 0.05, 0.74, 0.65, 0x555555, 2.1, Y2, -10.45); bx(scene, 0.05, 0.74, 0.65, 0x555555, 3.3, Y2, -10.45); addCol(2.0, 3.4, -10.8, -10.1, Y2, Y2 + 0.8);
 bx(scene, 0.6, 2.2, 1.6, 0xe7e1d4, -5.55, Y2, -7.2, { col: true, cast: true }); bx(scene, 0.02, 1.9, 0.7, 0xcdc5b4, -5.24, Y2 + 0.15, -7.55); bx(scene, 0.02, 1.9, 0.7, 0xcdc5b4, -5.24, Y2 + 0.15, -6.85);
-bx(scene, 0.9, 0.02, 0.9, 0x4a4036, -1.8, Y2 + 0.014, -4.5, { r: 1 }); // yoga mat style rug
+bx(scene, 0.9, 0.02, 0.9, 0x4a4036, 0.6, Y2 + 0.014, -7.4, { r: 1 }); // yoga mat style rug
 // roof furniture
 {
   const rx = 2.5, rz = -4.5;
@@ -262,9 +325,27 @@ bx(scene, 0.9, 0.02, 0.9, 0x4a4036, -1.8, Y2 + 0.014, -4.5, { r: 1 }); // yoga m
   // water tank, AC units, satellite dish, planter boxes (lettuce), laundry rack
   cyl(0.8, 0.8, 1.5, tankMat, 4.8, Y3, -10.0, { col: true, seg: 14 }); box(1.0, 0.7, 0.45, acMat, -4.9, Y3, -10.4, { col: true, cast: true }); box(1.0, 0.7, 0.45, acMat, -3.7, Y3, -10.4, { col: true, cast: true });
   const dish = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 6, 0, Math.PI * 2, 0, 0.9), cm(0xdddddd, 0.4)); dish.position.set(5.3, Y3 + 1.2, -3.0); dish.rotation.set(-1.0, 0.3, 0); scene.add(dish); cyl(0.03, 0.03, 1.1, M.dark, 5.3, Y3, -3.1, { cast: false });
-  for (const x of [-2.5, -1.4, -0.3]) { bx(scene, 0.9, 0.3, 0.45, 0x8a5a3a, x, Y3, -10.3, { col: true, r: 0.9 }); bx(scene, 0.8, 0.1, 0.38, 0x4a8a3a, x, Y3 + 0.3, -10.3, { r: 1 }); }
-  const rackM = M.steel; for (const x of [-2.0, 0.4]) { bx(scene, 0.04, 1.3, 0.04, rackM, x, Y3, -6.2); bx(scene, 0.04, 1.3, 0.04, rackM, x, Y3, -4.8); } bx(scene, 2.5, 0.03, 0.03, rackM, -0.8, Y3 + 1.25, -6.2); bx(scene, 2.5, 0.03, 0.03, rackM, -0.8, Y3 + 1.25, -4.8);
-  const cloth = [[-1.8, 0xf2f2ee, 0.7], [-1.2, 0x6f9fd0, 0.9], [-0.6, 0xe8b6c0, 0.6], [0.0, 0xf5f0d8, 0.8]]; cloth.forEach(([x, c, h]) => { const cl = bx(scene, 0.45, h, 0.02, c, x, Y3 + 1.25 - h, -6.2, { r: 1 }); cl.userData.sway = 1; TICKERS.push((dt, t) => { cl.rotation.z = Math.sin(t * 1.6 + x * 3) * (0.05 + WU.uRain.value * 0.0 + (S.windy || 0) * 0.15); }); });
+  const rackM = M.steel;
+  for (const x of [-2.0, 0.4]) { bx(scene, 0.04, 1.3, 0.04, rackM, x, Y3, -6.2); bx(scene, 0.04, 1.3, 0.04, rackM, x, Y3, -4.8); }
+  bx(scene, 2.44, 0.04, 0.04, rackM, -0.8, Y3 + 1.28, -6.2);
+  bx(scene, 2.44, 0.04, 0.04, rackM, -0.8, Y3 + 1.28, -4.8);
+  const cloth = [[-1.8, 0xf2f2ee, 0.7], [-1.2, 0x6f9fd0, 0.9], [-0.6, 0xe8b6c0, 0.6], [0.0, 0xf5f0d8, 0.8]]; cloth.forEach(([x, c, h]) => { const cl = bx(scene, 0.45, h, 0.02, c, x, Y3 + 1.25 - h, -6.2, { r: 1 }); cl.userData.sway = 1; window.addEventListener("keydown", (ev) => {
+  if (ev.key !== "e" && ev.key !== "E") return;
+  const P0 = window.__seoul && window.__seoul.P;
+  if (!P0 || Math.abs(P0.y - Y1) > 1.2) return;
+  if (P0.z < KZ + 0.15 || P0.z > KZ + 1.2) return;
+  let best = 0.75, which = -1;
+  for (let i = 0; i < CAB.n; i++) {
+    const cx = CABX0 + (CABW / CAB.n) * (i + 0.5);
+    const d = Math.abs(P0.x - cx);
+    if (d < best) { best = d; which = i; }
+  }
+  if (which < 0) return;
+  CAB.open[which] = !CAB.open[which];
+  sfx("click");
+  ev.stopImmediatePropagation();
+}, true);
+TICKERS.push((dt, t) => { cl.rotation.z = Math.sin(t * 1.6 + x * 3) * (0.05 + WU.uRain.value * 0.0 + (S.windy || 0) * 0.15); }); });
   // string lights
   const bulbM = new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffd08a, emissiveIntensity: 0 }); NIGHT_MATS.push({ m: bulbM, k: 2.5 });
   const pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push(new THREE.Vector3(lerp(-5.6, 5.6, t), Y3 + 2.4 - Math.sin(t * Math.PI) * 0.35, -6.5)); }

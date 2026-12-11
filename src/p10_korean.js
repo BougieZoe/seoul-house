@@ -450,7 +450,7 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
     var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }));
     m.position.set(x, y, z); p.add(m); return m;
   }
-  /* ---------- 세탁소: washers, a hanging rail, a counter ---------- */
+  /* ---------- 셀프빨래방: washers, a hanging rail, a counter ---------- */
   (function laundry() {
     var cx = -52;
     for (var i = 0; i < 4; i++) {
@@ -494,49 +494,59 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
     B(scene, 3.2, 0.06, 0.85, 0xdfe3e6, cx + 2.0, FLOOR + 1.08, 14.4);
     B(scene, 0.4, 0.5, 0.4, 0xe9ecef, cx + 2.9, FLOOR + 1.36, 14.4, { r: 0.5 });
   })();
-  /* ---------- 미용실: mirrors, chairs, a basin ---------- */
-  (function salon() {
+  /* ---------- 철물점: pegboard, bins of nails, brooms, a counter ---------- */
+  (function hardware() {
     var cx = -11.8;
-    for (var i = 0; i < 3; i++) {
-      var mx = cx - 2.6 + i * 2.6;
-      /* mirror on the wall, a shelf under it, a chair in front */
-      var mir = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.5, 0.06), new THREE.MeshStandardMaterial({ color: 0xdfeef5, roughness: 0.05, metalness: 0.8 }));
-      mir.position.set(mx, FLOOR + 1.85, 20.2); scene.add(mir);
-      B(scene, 1.2, 0.08, 0.35, 0x8a6a4a, mx, FLOOR + 1.02, 20.2);
-      B(scene, 0.42, 0.5, 0.42, 0x2b2f33, mx, FLOOR + 0.62, 18.9, { r: 0.5 });
-      B(scene, 0.44, 0.16, 0.44, 0x1c2024, mx, FLOOR + 0.92, 18.9, { r: 0.5 });
-      B(scene, 0.42, 0.7, 0.08, 0x2b2f33, mx, FLOOR + 1.28, 19.11, { r: 0.5 });
-      B(scene, 0.05, 0.55, 0.05, 0xb8bcc0, mx, FLOOR + 0.28, 18.9, { r: 0.4 });
+    B(scene, 8.4, 2.0, 0.06, 0xd9cdb4, cx, FLOOR + 1.5, 20.2);
+    for (var i = 0; i < 10; i++) {
+      var hx = cx - 3.6 + i * 0.8;
+      B(scene, 0.05, 0.5, 0.03, 0x8a8174, hx, FLOOR + 1.7, 20.14);
+      B(scene, 0.16, 0.3, 0.04, [0xb03a22, 0x2d6e66, 0x33383d][i % 3], hx, FLOOR + 1.35, 20.14);
     }
-    /* wash basin at the side */
-    B(scene, 1.5, 0.85, 0.6, 0xf4f6f7, cx + 4.4, FLOOR + 0.43, 16.2);
-    var bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.2, 0.22, 16), mat(0xe9ecef, 0.3));
-    bowl.position.set(cx + 4.4, FLOOR + 0.95, 16.2); scene.add(bowl);
-    /* product shelf and a trolley */
-    B(scene, 2.2, 1.6, 0.35, 0x33271f, cx - 4.2, FLOOR + 0.9, 19.9);
-    B(scene, 0.6, 0.9, 0.45, 0x8a6a4a, cx + 1.2, FLOOR + 0.45, 16.8);
-  })();
-  /* ---------- 부동산: the wall of listings, a desk ---------- */
-  (function estate() {
-    var cx = 40.2;
-    B(scene, 7.0, 2.2, 0.08, 0xf4f1e8, cx, FLOOR + 1.3, 20.2);
-    var cardTex = ctex(1024, 320, function (g, W, H) {
-      g.fillStyle = "#f4f1e8"; g.fillRect(0, 0, W, H);
-      for (var r = 0; r < 4; r++) for (var c = 0; c < 14; c++) {
-        g.fillStyle = ["#ffffff", "#fff6d8", "#eef6ff"][(r + c) % 3];
-        g.fillRect(c * 72 + 6, r * 78 + 6, 62, 68);
-        g.fillStyle = "#3a3a3a"; g.fillRect(c * 72 + 12, r * 78 + 14, 48, 6);
-        g.fillStyle = "#8a8a8a";
-        for (var l = 0; l < 3; l++) g.fillRect(c * 72 + 12, r * 78 + 28 + l * 10, 40 - l * 8, 4);
-        g.fillStyle = "#c0392b"; g.fillRect(c * 72 + 12, r * 78 + 62, 30, 6);
+    for (var s = 0; s < 3; s++) {
+      B(scene, 1.9, 0.05, 0.5, 0x9a9a94, cx - 3.4, FLOOR + 0.5 + s * 0.55, 18.6);
+      B(scene, 1.9, 0.05, 0.5, 0x9a9a94, cx + 3.4, FLOOR + 0.5 + s * 0.55, 18.6);
+      for (var k = 0; k < 4; k++) {
+        B(scene, 0.3, 0.26, 0.34, [0xc9a227, 0xdfd9cc, 0x2d6e66, 0x8a5a2a][(k + s) % 4], cx - 4.1 + k * 0.42, FLOOR + 0.66 + s * 0.55, 18.6);
+        B(scene, 0.26, 0.22, 0.3, [0xdfd9cc, 0x8a5a2a, 0xc9a227, 0x33383d][(k + s) % 4], cx + 2.9 + k * 0.4, FLOOR + 0.64 + s * 0.55, 18.6);
       }
-    });
-    T(scene, 6.8, 2.0, 0.03, cardTex, cx, FLOOR + 1.3, 20.14);
-    B(scene, 2.6, 0.75, 1.1, 0x8a6a4a, cx, FLOOR + 0.38, 16.6);
-    B(scene, 2.7, 0.06, 1.2, 0x6b5136, cx, FLOOR + 0.78, 16.6);
-    B(scene, 0.45, 0.4, 0.45, 0x2b2f33, cx, FLOOR + 0.32, 15.5);
-    B(scene, 0.45, 0.4, 0.45, 0x2b2f33, cx - 1.6, FLOOR + 0.32, 15.5);
-    B(scene, 2.2, 0.8, 0.8, 0x4a4f55, cx + 3.6, FLOOR + 0.4, 15.0);
+    }
+    B(scene, 1.8, 0.85, 0.7, 0x6b5136, cx + 1.6, FLOOR + 0.43, 17.4);
+    B(scene, 1.9, 0.06, 0.8, 0x4a3a26, cx + 1.6, FLOOR + 0.88, 17.4);
+    B(scene, 0.3, 0.24, 0.28, 0x22262a, cx + 1.2, FLOOR + 1.02, 17.4);
+    for (var b = 0; b < 4; b++) {
+      B(scene, 0.04, 1.5, 0.04, 0x8a6a4a, cx - 4.4 + b * 0.16, FLOOR + 0.75, 17.0, { r: 0.4 });
+      B(scene, 0.14, 0.26, 0.1, 0xc9a227, cx - 4.4 + b * 0.16, FLOOR + 0.14, 17.0);
+    }
+    for (var u = 0; u < 3; u++) {
+      var bk = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.15, 0.26, 14), mat([0x2d6e66, 0xb03a22, 0xdfd9cc][u], 0.5));
+      bk.position.set(cx + 4.2, FLOOR + 0.14 + u * 0.1, 16.6); scene.add(bk);
+    }
+  })();
+  /* ---------- 정육점: chilled case, hanging meat, a block and a scale ---------- */
+  (function butcher() {
+    var cx = 40.2;
+    B(scene, 8.6, 2.4, 0.06, 0xf2f4f3, cx, FLOOR + 1.4, 20.2);
+    B(scene, 8.0, 0.05, 0.05, 0xb8bcc0, cx, FLOOR + 2.3, 19.6);
+    for (var h = 0; h < 5; h++) {
+      var hx = cx - 2.8 + h * 1.4;
+      B(scene, 0.02, 0.35, 0.02, 0xb8bcc0, hx, FLOOR + 2.12, 19.6);
+      B(scene, 0.26, 0.5, 0.2, 0xb03a22, hx, FLOOR + 1.7, 19.6, { r: 0.6 });
+      B(scene, 0.24, 0.14, 0.18, 0xf0dcd4, hx, FLOOR + 1.42, 19.6, { r: 0.6 });
+    }
+    B(scene, 6.4, 0.85, 0.9, 0xd6dadd, cx, FLOOR + 0.43, 17.3);
+    B(scene, 6.4, 0.06, 0.9, 0x2b2f33, cx, FLOOR + 0.88, 17.3);
+    var glass = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.55, 0.04), new THREE.MeshStandardMaterial({ color: 0xdfeef5, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.3 }));
+    glass.position.set(cx, FLOOR + 1.2, 16.9); scene.add(glass);
+    for (var t = 0; t < 6; t++) {
+      B(scene, 0.8, 0.1, 0.6, 0x8a3a2a, cx - 2.7 + t * 1.1, FLOOR + 0.96, 17.3, { r: 0.7 });
+      B(scene, 0.7, 0.06, 0.5, 0xd9822a, cx - 2.7 + t * 1.1, FLOOR + 1.04, 17.3, { r: 0.7 });
+    }
+    B(scene, 1.3, 0.8, 0.7, 0x8a5a2a, cx + 2.6, FLOOR + 0.4, 19.2);
+    B(scene, 1.4, 0.12, 0.8, 0xc9a27a, cx + 2.6, FLOOR + 0.86, 19.2);
+    B(scene, 0.36, 0.14, 0.3, 0x33383d, cx + 2.0, FLOOR + 0.98, 19.2);
+    B(scene, 0.9, 1.1, 0.5, 0x9aa2a8, cx - 3.2, FLOOR + 0.55, 19.2, { r: 0.4 });
+    for (var pc = 0; pc < 4; pc++) B(scene, 0.3, 0.16, 0.02, 0xfff6d8, cx - 2.0 + pc * 1.3, FLOOR + 1.36, 16.86);
   })();
   /* ---------- 고깃집: tables with grills and hoods ---------- */
   (function bbq() {
@@ -692,14 +702,16 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
    and a kitchen dressed for someone who cooks for a living.
    ===================================================================== */
 (function shSikyung() {
-  function bx2(p, w, h, d, c, x, y, z, o) { return shBox(p, w, h, d, c, x, y, z, o || { r: 0.6 }); }
+  /* shBox puts y at the bottom face; everything below is authored from
+     the centre, so offset by half the height once, here. */
+  function bx2(p, w, h, d, c, x, y, z, o) { return shBox(p, w, h, d, c, x, y - h / 2, z, o || { r: 0.6 }); }
   function cyl2(p, r1, r2, h, c, x, y, z, seg, o) {
     var m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg || 16), mat(c, (o && o.rough) || 0.5, o || {}));
     m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; p.add(m); return m;
   }
 
   /* ---------------- the grand piano ---------------- */
-  var PX = 1.35, PZ = -5.5, PY = Y2;
+  var PX = -4.05, PZ = -4.35, PY = Y1;
   var piano = grp(PX, PY, PZ, 0.85);
   var black = 0x14161a, ivory = 0xf3efe4;
   var gloss = mat(black, 0.18, { metalness: 0.25 });
@@ -733,37 +745,23 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
   bx2(bench, 0.88, 0.07, 0.38, 0x3b2c22, 0, 0.52, 0);
   for (var bl = 0; bl < 4; bl++) bx2(bench, 0.05, 0.44, 0.05, 0x1a1c20, (bl % 2 ? 0.38 : -0.38), 0.22, (bl < 2 ? 0.15 : -0.15), { r: 0.3, cast: false });
   /* a rug so it does not sit on bare floor, and a lamp to read music by */
-  bx2(scene, 2.9, 0.015, 2.4, 0x6b5a4a, PX, PY + 0.012, PZ - 0.2, { r: 1, cast: false });
+  bx2(scene, 2.6, 0.015, 2.2, 0x6b5a4a, PX, PY + 0.012, PZ - 0.15, { r: 1, cast: false });
   cyl2(scene, 0.14, 0.16, 0.03, 0x2a2320, PX + 1.5, PY + 0.02, PZ + 0.9, 14, { cast: false });
   cyl2(scene, 0.02, 0.02, 1.5, 0x2a2320, PX + 1.5, PY + 0.76, PZ + 0.9, 8, { cast: false });
   var shade = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.2, 0.22, 16, 1, true),
     new THREE.MeshStandardMaterial({ color: 0xfff0d2, emissive: 0xffe6b8, emissiveIntensity: 0.5, side: THREE.DoubleSide, roughness: 0.7 }));
   shade.position.set(PX + 1.5, PY + 1.56, PZ + 0.9); scene.add(shade);
-  addCol(PX - 0.85, PX + 0.85, PZ - 1.1, PZ + 0.6, Y2, Y2 + 1.1);
+  addCol(PX - 0.85, PX + 0.85, PZ - 1.1, PZ + 0.6, 0, 1.1);
   addInteract({
-    pos: V(PX + Math.sin(0.85) * 1.2, Y2 + 1.0, PZ + Math.cos(0.85) * 1.2), r: 2.0,
+    pos: V(PX + Math.sin(0.85) * 1.2, Y1 + 1.0, PZ + Math.cos(0.85) * 1.2), r: 2.0,
     label: function () { return "坐下来弹一首"; },
     act: function () {
       P.x = PX + Math.sin(0.85) * 1.3; P.z = PZ + Math.cos(0.85) * 1.3;
-      P.y = Y2; P.vx = 0; P.vz = 0; P.vy = 0;
+      P.y = Y1; P.vx = 0; P.vz = 0; P.vy = 0;
       P.yaw = 0.85; P.pitch = -0.16; sfx("click");
     }
   });
 
-  /* ---------------- the whisky and wine corner ---------------- */
-  var BX = -5.35, BZ = -3.9;
-  bx2(scene, 0.5, 0.92, 2.0, 0x2e241c, BX, Y1 + 0.46, BZ);
-  bx2(scene, 0.56, 0.05, 2.08, 0xd9d2c4, BX, Y1 + 0.95, BZ);
-  bx2(scene, 0.04, 0.3, 0.9, 0x1f2428, BX - 0.26, Y1 + 1.15, BZ + 0.3, { r: 0.3, cast: false });
-  var bottleC = [0x8a5a1a, 0x6b3a12, 0x3a4a2a, 0xd9c9a0, 0x8a2a1a, 0x2a3a4a];
-  for (var i = 0; i < 9; i++) {
-    var hgt = 0.24 + (i % 3) * 0.06;
-    cyl2(scene, 0.038, 0.042, hgt, bottleC[i % 6], BX - 0.02 + (i % 3) * 0.1 - 0.1, Y1 + 0.98 + hgt / 2, BZ - 0.85 + Math.floor(i / 3) * 0.62, 12, { rough: 0.25 });
-    cyl2(scene, 0.014, 0.014, 0.06, 0x2a2a2a, BX - 0.02 + (i % 3) * 0.1 - 0.1, Y1 + 0.98 + hgt + 0.03, BZ - 0.85 + Math.floor(i / 3) * 0.62, 8, { rough: 0.6, cast: false });
-  }
-  for (var gl = 0; gl < 4; gl++) cyl2(scene, 0.032, 0.026, 0.09, 0xe8f0f4, BX + 0.16, Y1 + 1.03, BZ + 0.42 + gl * 0.13, 12, { rough: 0.1 });
-  cyl2(scene, 0.11, 0.13, 0.02, 0x8a6a3a, BX + 0.1, Y1 + 0.98, BZ + 0.6, 18, { cast: false });
-  addCol(BX - 0.32, BX + 0.32, BZ - 1.05, BZ + 1.05, 0, 1.2);
 
   /* ---------------- records, speakers, one good chair ---------------- */
   var RX = 4.35, RZ = -5.2;
@@ -790,30 +788,9 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
   addCol(RX - 0.5, RX + 0.35, RZ - 0.8, RZ + 1.1, 0, 1.1);
 
   /* ---------------- books, and the kitchen dressed ---------------- */
-  /* an open bookcase: back board, sides, top, and the shelves inside */
-  bx2(scene, 0.06, 2.1, 2.4, 0x4a382a, -5.66, Y1 + 1.05, -6.9);
-  bx2(scene, 0.34, 0.06, 2.4, 0x4a382a, -5.55, Y1 + 2.1, -6.9);
-  bx2(scene, 0.34, 0.06, 2.4, 0x4a382a, -5.55, Y1 + 0.03, -6.9);
-  bx2(scene, 0.34, 2.1, 0.06, 0x4a382a, -5.55, Y1 + 1.05, -8.07);
-  bx2(scene, 0.34, 2.1, 0.06, 0x4a382a, -5.55, Y1 + 1.05, -5.73);
-  var bookC = [0x8a3a2a, 0x2a4a6a, 0xd9c9a0, 0x3a5a3a, 0x6a4a2a, 0x1f2428, 0xb08a3c];
-  for (var sh = 0; sh < 5; sh++) {
-    bx2(scene, 0.3, 0.04, 2.2, 0x2e241c, -5.55, Y1 + 0.5 + sh * 0.38, -6.9, { cast: false });
-    var run = -7.9;
-    while (run < -5.95) {
-      var bw = 0.05 + Math.random() * 0.06, bh = 0.22 + Math.random() * 0.08;
-      bx2(scene, 0.22, bh, bw, bookC[Math.abs(sh + Math.floor(run * 10)) % 7], -5.55, Y1 + 0.52 + sh * 0.38 + bh / 2, run, { r: 0.85, cast: false });
-      run += bw + 0.012;
-    }
-  }
-  addCol(-5.75, -5.35, -8.2, -5.6, 0, 2.2);
   /* a knife block and a hanging pan rail, for someone who actually cooks */
   bx2(scene, 0.16, 0.24, 0.12, 0x3b2c22, 4.3, Y1 + 0.98, -9.95, { r: 0.4 });
   for (var kn = 0; kn < 4; kn++) bx2(scene, 0.012, 0.2, 0.03, 0xb9bec2, 4.26 + kn * 0.03, Y1 + 1.12, -9.95, { r: 0.3, cast: false });
-  bx2(scene, 0.9, 0.03, 0.03, 0x8d9296, 3.9, Y1 + 1.85, -10.3, { r: 0.4, cast: false });
-  for (var pn = 0; pn < 3; pn++) {
-    cyl2(scene, 0.1 - pn * 0.015, 0.09 - pn * 0.015, 0.11, 0x8d9296, 3.6 + pn * 0.32, Y1 + 1.72, -10.3, 14, { rough: 0.35, metalness: 0.6 });
-  }
 })();
 
 /* =====================================================================
@@ -824,9 +801,9 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
   var wood = mat(0x5a3a22, 0.85);
   var brass = mat(0xc9a227, 0.3, { metalness: 0.8 });
   var SH = [
-    [-60, -44, "세탁소"], [-43.6, -30, "분식"], [-29.6, -18, "약국"],
-    [-17.6, -6, "미용실"], [-5.6, 6, "카페 · 겨울"], [6.4, 22, "24시 편의점"],
-    [22.4, 34, "치킨"], [34.4, 46, "부동산"], [46.4, 60, "고깃집"]
+    [-60, -44, "셀프빨래방"], [-43.6, -30, "반찬가게"], [-29.6, -18, "약국"],
+    [-17.6, -6, "철물점"], [-5.6, 6, "카페 · 겨울"], [6.4, 22, "24시 편의점"],
+    [22.4, 34, "치킨"], [34.4, 46, "정육점"], [46.4, 60, "고깃집"]
   ];
   SH.forEach(function (s) {
     var cx = (s[0] + s[1]) / 2;
@@ -852,48 +829,411 @@ addCol(14.15, 21.0, 12.5, 12.82, 0, 3.1);
 })();
 
 /* =====================================================================
-   Inside the fridge: what someone who cooks for a living actually keeps,
-   stacked a bit unevenly - jars, soju, beer, kimchi, eggs, leftovers.
+   Korean streets stack: shops at street level, clinics, academies and
+   coin karaoke on the floors above. Without that the street reads as one
+   row of single-storey boxes, which no Seoul alley looks like.
    ===================================================================== */
-(function shFridgeStock() {
-  var X0 = -5.66, X1 = -5.16, Z0 = -10.82, Z1 = -10.24;
-  var y0 = Y1 + 0.06;
-  function put(w, h, d, c, x, y, z, rot, r) {
-    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c, r === undefined ? 0.55 : r));
+(function shUpperFloors() {
+  var UPPER = [
+    [-23.8, "\uC815\uD615\uC678\uACFC\uC758\uC6D0", "#ffffff", "#1b4fa3"],   /* clinic over the pharmacy */
+    [-11.8, "\uB2F9\uAD6C\uC7A5", "#ffffff", "#8a2a6a"],                  /* nail salon over the hairdresser */
+    [28.2, "\uCF54\uC778\uB178\uB798\uBC29", "#ffe9a8", "#7a1f5c"],           /* coin karaoke over the chicken place */
+    [40.2, "\uACF5\uC778\uC911\uAC1C\uC0AC", "#ffffff", "#2d6e66"]            /* estate office, also on 2F */
+  ];
+  UPPER.forEach(function (u) {
+    var st = signTex(u[1], u[2], u[3], 512, 128, 56);
+    var m = new THREE.MeshStandardMaterial({ map: st, emissiveMap: st, emissive: 0xffffff, emissiveIntensity: 0.3, roughness: 0.6 });
+    NIGHT_MATS.push({ m: m, k: 0.9, base: 0.3 });
+    var sg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), m);
+    sg.position.set(u[0], 5.05, 12.43); sg.rotation.y = Math.PI; scene.add(sg);
+    /* the band of windows that sign sits on */
+    var wb = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.5, 0.08), mat(0x2f353b, 0.25, { metalness: 0.4 }));
+    wb.position.set(u[0], 4.95, 12.5); wb.castShadow = false; scene.add(wb);
+    /* a few lit windows, some of them with a light on and some not */
+    for (var i = 0; i < 4; i++) {
+      var lit = (i + Math.round(u[0])) % 3 !== 0;
+      var wm = new THREE.MeshStandardMaterial({ color: lit ? 0xfff2d0 : 0x1d2328, emissive: 0xffe6b0, emissiveIntensity: lit ? 0.45 : 0, roughness: 0.2 });
+      var w = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.95), wm);
+      w.position.set(u[0] - 1.95 + i * 1.3, 4.95, 12.455); w.rotation.y = Math.PI; scene.add(w);
+    }
+  });
+  /* the meat restaurant's extractor chimney, the thing you smell first */
+  var ch = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 3.2, 12), mat(0x8d9296, 0.6, { metalness: 0.4 }));
+  ch.position.set(53.2, 9.6, 12.9); ch.castShadow = true; scene.add(ch);
+})();
+
+/* =====================================================================
+   Korean shopfront cues: every sign gets a wood frame (현판) like a real
+   Seoul storefront, and a brass door bell you can ring on the way in.
+   ===================================================================== */
+(function shKoreanSigns() {
+  var wood = mat(0x5a3a22, 0.85);
+  var brass = mat(0xc9a227, 0.3, { metalness: 0.8 });
+  var SH = [
+    [-60, -44, "셀프빨래방"], [-43.6, -30, "반찬가게"], [-29.6, -18, "약국"],
+    [-17.6, -6, "철물점"], [-5.6, 6, "카페 · 겨울"], [6.4, 22, "24시 편의점"],
+    [22.4, 34, "치킨"], [34.4, 46, "정육점"], [46.4, 60, "고깃집"]
+  ];
+  SH.forEach(function (s) {
+    var cx = (s[0] + s[1]) / 2;
+    var w = Math.min(s[1] - s[0] - 1.2, 6);
+    /* the wood frame sits just proud of the sign, four rails */
+    var y = 3.55, z = 12.5;
+    shBox(scene, w + 0.24, 0.1, 0.07, 0x5a3a22, cx, y + 0.8, z, { r: 0.5, cast: false });
+    shBox(scene, w + 0.24, 0.1, 0.07, 0x5a3a22, cx, y - 0.8, z, { r: 0.5, cast: false });
+    shBox(scene, 0.1, 1.7, 0.07, 0x5a3a22, cx - w / 2 - 0.07, y, z, { r: 0.5, cast: false });
+    shBox(scene, 0.1, 1.7, 0.07, 0x5a3a22, cx + w / 2 + 0.07, y, z, { r: 0.5, cast: false });
+    /* a brass bell on the door frame, and the thing that makes it ring */
+    var bx = cx + 0.78;
+    var bell = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), brass);
+    bell.position.set(bx, 2.25, 12.44); scene.add(bell);
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.09), brass);
+    arm.position.set(bx, 2.32, 12.48); scene.add(arm);
+    addInteract({
+      pos: V(bx, 2.2, 12.3), r: 1.5,
+      label: function () { return s[2] + " · 推门进去"; },
+      act: function () { sfx("click"); }
+    });
+  });
+})();
+
+/* =====================================================================
+   Korean streets stack: shops at street level, clinics, academies and
+   coin karaoke on the floors above. Without that the street reads as one
+   row of single-storey boxes, which no Seoul alley looks like.
+   ===================================================================== */
+(function shUpperFloors() {
+  var UPPER = [
+    [-23.8, "\uC815\uD615\uC678\uACFC\uC758\uC6D0", "#ffffff", "#1b4fa3"],   /* clinic over the pharmacy */
+    [-11.8, "\uB2F9\uAD6C\uC7A5", "#ffffff", "#8a2a6a"],                  /* nail salon over the hairdresser */
+    [28.2, "\uCF54\uC778\uB178\uB798\uBC29", "#ffe9a8", "#7a1f5c"],           /* coin karaoke over the chicken place */
+    [40.2, "\uACF5\uC778\uC911\uAC1C\uC0AC", "#ffffff", "#2d6e66"]            /* estate office, also on 2F */
+  ];
+  UPPER.forEach(function (u) {
+    var st = signTex(u[1], u[2], u[3], 512, 128, 56);
+    var m = new THREE.MeshStandardMaterial({ map: st, emissiveMap: st, emissive: 0xffffff, emissiveIntensity: 0.3, roughness: 0.6 });
+    NIGHT_MATS.push({ m: m, k: 0.9, base: 0.3 });
+    var sg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), m);
+    sg.position.set(u[0], 5.05, 12.43); sg.rotation.y = Math.PI; scene.add(sg);
+    /* the band of windows that sign sits on */
+    var wb = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.5, 0.08), mat(0x2f353b, 0.25, { metalness: 0.4 }));
+    wb.position.set(u[0], 4.95, 12.5); wb.castShadow = false; scene.add(wb);
+    /* a few lit windows, some of them with a light on and some not */
+    for (var i = 0; i < 4; i++) {
+      var lit = (i + Math.round(u[0])) % 3 !== 0;
+      var wm = new THREE.MeshStandardMaterial({ color: lit ? 0xfff2d0 : 0x1d2328, emissive: 0xffe6b0, emissiveIntensity: lit ? 0.45 : 0, roughness: 0.2 });
+      var w = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.95), wm);
+      w.position.set(u[0] - 1.95 + i * 1.3, 4.95, 12.455); w.rotation.y = Math.PI; scene.add(w);
+    }
+  });
+  /* the meat restaurant's extractor chimney, the thing you smell first */
+  var ch = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 3.2, 12), mat(0x8d9296, 0.6, { metalness: 0.4 }));
+  ch.position.set(53.2, 9.6, 12.9); ch.castShadow = true; scene.add(ch);
+})();
+
+/* ---- more of what actually sits in his fridge: banchan, wine, fruit ---- */
+(function shFridgeStock2() {
+  var X0 = -5.62, Z0 = -10.8;
+  function carton(w, h, d, c, x, y, z, rot) {
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c, 0.5));
     m.position.set(x, y, z); m.rotation.y = rot || 0; m.castShadow = true; scene.add(m); return m;
   }
-  function jar(rad, h, c, x, y, z) {
-    var m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, 12), mat(c, 0.3));
+  function bot(rad, h, c, x, y, z, neck) {
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, 12), mat(c, 0.22));
     m.position.set(x, y, z); m.castShadow = true; scene.add(m);
-    var lid = new THREE.Mesh(new THREE.CylinderGeometry(rad * 1.05, rad * 1.05, 0.02, 12), mat(0x8a8f92, 0.5));
-    lid.position.set(x, y + h / 2 + 0.01, z); scene.add(lid);
+    if (neck) {
+      var n = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.38, rad * 0.55, h * 0.28, 10), mat(c, 0.22));
+      n.position.set(x, y + h / 2 + h * 0.13, z); scene.add(n);
+    }
   }
-  /* three shelves */
-  for (var sh = 0; sh < 3; sh++) {
-    var sy = y0 + 0.52 + sh * 0.44;
-    put(X1 - X0, 0.02, Z1 - Z0, 0xe8ecee, (X0 + X1) / 2, sy, (Z0 + Z1) / 2, 0, 0.7);
+  bot(0.032, 0.26, 0x3a4a2a, X0 + 0.06, 1.25, Z0 + 0.1, true);
+  bot(0.036, 0.2, 0xe8e4d2, X0 + 0.16, 1.22, Z0 + 0.1, true);
+  bot(0.03, 0.21, 0x9ec8e8, X0 + 0.25, 1.22, Z0 + 0.09, false);
+  carton(0.1, 0.06, 0.08, 0xf0d070, X0 + 0.06, 1.15, Z0 + 0.32, 0.2);
+  carton(0.09, 0.05, 0.07, 0xf4e8c0, X0 + 0.2, 1.14, Z0 + 0.31, -0.15);
+  carton(0.13, 0.08, 0.13, 0xdfe8e4, X0 + 0.06, 1.6, Z0 + 0.1, 0.1);
+  carton(0.13, 0.08, 0.13, 0xdfe8e4, X0 + 0.06, 1.6, Z0 + 0.28, -0.08);
+  bot(0.05, 0.12, 0xa8321a, X0 + 0.24, 1.62, Z0 + 0.1, false);
+  bot(0.05, 0.12, 0x6a4a1a, X0 + 0.24, 1.62, Z0 + 0.26, false);
+  carton(0.1, 0.07, 0.1, 0xf2f0e6, X0 + 0.36, 1.6, Z0 + 0.18, 0.3);
+  carton(0.14, 0.08, 0.12, 0xd8d2c0, X0 + 0.08, 0.55, Z0 + 0.08, 0.15);
+  for (var i = 0; i < 3; i++) {
+    var f = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), mat(0xd9822a, 0.55));
+    f.position.set(X0 + 0.3 + (i % 2) * 0.05, 0.56, Z0 + 0.08 + Math.floor(i / 2) * 0.05);
+    scene.add(f);
   }
-  /* top shelf: leftovers and jars, deliberately not lined up */
-  jar(0.055, 0.11, 0xc0392b, X0 + 0.1, y0 + 1.52, Z0 + 0.12);
-  jar(0.05, 0.09, 0x6b8e23, X0 + 0.22, y0 + 1.51, Z0 + 0.1);
-  put(0.14, 0.09, 0.14, 0xe9e4d8, X0 + 0.12, y0 + 1.53, Z0 + 0.34, 0.3);
-  put(0.13, 0.08, 0.13, 0xdfe4e8, X0 + 0.3, y0 + 1.52, Z0 + 0.36, -0.2);
-  put(0.1, 0.2, 0.1, 0xf2efe6, X0 + 0.4, y0 + 1.58, Z0 + 0.16, 0.15);
-  /* middle shelf: soju, beer, milk, a big kimchi tub */
-  jar(0.055, 0.1, 0xd8f0c0, X0 + 0.08, y0 + 1.08, Z0 + 0.1);
-  jar(0.055, 0.1, 0xd8f0c0, X0 + 0.18, y0 + 1.08, Z0 + 0.11);
-  jar(0.05, 0.13, 0x3a5a2a, X0 + 0.3, y0 + 1.1, Z0 + 0.1);
-  put(0.11, 0.13, 0.11, 0xf4f0e2, X0 + 0.12, y0 + 1.1, Z0 + 0.34, -0.25);
-  put(0.11, 0.13, 0.11, 0xf4f0e2, X0 + 0.26, y0 + 1.1, Z0 + 0.33, 0.4);
-  jar(0.13, 0.22, 0xb03a22, X0 + 0.42, y0 + 1.15, Z0 + 0.22);
-  /* bottom: vegetables, eggs, a bag of something */
-  put(0.16, 0.1, 0.16, 0x8a9a4a, X0 + 0.1, y0 + 0.55, Z0 + 0.12, 0.5);
-  put(0.12, 0.07, 0.2, 0xd9d2c0, X0 + 0.26, y0 + 0.54, Z0 + 0.14, -0.3);
-  put(0.1, 0.16, 0.1, 0xf2f0e8, X0 + 0.4, y0 + 0.58, Z0 + 0.1, 0.2);
-  for (var e = 0; e < 6; e++) {
-    var em = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), mat(0xe8dcc0, 0.6));
-    em.position.set(X0 + 0.1 + (e % 3) * 0.05, y0 + 0.63, Z0 + 0.34 + Math.floor(e / 3) * 0.05);
-    scene.add(em);
+  carton(0.11, 0.05, 0.09, 0xf4f2ea, X0 + 0.14, 0.54, Z0 + 0.3, -0.2);
+  carton(0.13, 0.1, 0.1, 0x6a8a3a, X0 + 0.3, 0.57, Z0 + 0.3, 0.4);
+})();
+
+/* =====================================================================
+   The fridge, one list of real things (no repeats), used both to build
+   the food in 3D and to drive the close-up you get when you stand at the
+   open door and move around with the arrow keys.
+   ===================================================================== */
+var FR_ITEMS = [
+  { n: "\uAE40\uCE58", c: "#b03a22", s: 0, k: "box" },
+  { n: "\uAE4D\uB450\uAE30", c: "#c0422a", s: 0, k: "box" },
+  { n: "\uC2DC\uAE08\uCE58\uB098\uBB3C", c: "#4a7a2a", s: 0, k: "box" },
+  { n: "\uACE0\uCD94\uC7A5", c: "#8a2418", s: 0, k: "jar" },
+  { n: "\uB41C\uC7A5", c: "#5a3a1a", s: 0, k: "jar" },
+  { n: "\uB9C8\uB298\uC7A5\uC544\uCC0C", c: "#c9b070", s: 0, k: "jar" },
+  { n: "\uD654\uC774\uD2B8\uC640\uC778", c: "#3a5a2a", s: 1, k: "bot" },
+  { n: "\uB9C9\uAC78\uB9AC", c: "#e8e2d0", s: 1, k: "bot" },
+  { n: "\uB9E5\uC8FC", c: "#c9a227", s: 1, k: "can" },
+  { n: "\uC6B0\uC720", c: "#f4f2ea", s: 1, k: "carton" },
+  { n: "\uCCB4\uB2E4\uCE58\uC988", c: "#f0d060", s: 1, k: "box" },
+  { n: "\uBC84\uD130", c: "#f6ecc0", s: 1, k: "box" },
+  { n: "\uC694\uAC70\uD2B8", c: "#dfe4e8", s: 1, k: "jar" },
+  { n: "\uACC4\uB780", c: "#f2ece0", s: 2, k: "egg" },
+  { n: "\uC0AC\uACFC", c: "#c02a20", s: 2, k: "ball" },
+  { n: "\uAD24", c: "#d9822a", s: 2, k: "ball" },
+  { n: "\uC624\uC774", c: "#4a7a2a", s: 2, k: "cyl" },
+  { n: "\uB450\uBD80", c: "#f6f4ec", s: 2, k: "box" },
+  { n: "\uD45C\uACE0\uBC84\uC12F", c: "#8a6a4a", s: 2, k: "ball" },
+  { n: "\uB300\uD30C", c: "#5a8a3a", s: 2, k: "cyl" }
+];
+(function shFridgeFood() {
+  var X0 = -5.66, X1 = -5.14, Z0 = -10.78, Z1 = -10.24;
+  var y0 = Y1 + 0.06, shelfY = [y0 + 1.5, y0 + 1.06, y0 + 0.58];
+  function put(geo, col, x, y, z) {
+    var m = new THREE.Mesh(geo, mat(col, 0.5));
+    m.position.set(x, y, z); m.castShadow = true; scene.add(m); return m;
   }
-  put(0.2, 0.18, 0.14, 0xdfe4e8, X0 + 0.3, y0 + 0.6, Z0 + 0.38, 0.35);
+  var byShelf = [[], [], []];
+  FR_ITEMS.forEach(function (it) { byShelf[it.s].push(it); });
+  byShelf.forEach(function (list, si) {
+    var step = (X1 - X0 - 0.08) / list.length;
+    list.forEach(function (it, i) {
+      var x = X0 + 0.04 + step * (i + 0.5), y = shelfY[si], z = Z0 + 0.26;
+      var c = parseInt(it.c.slice(1), 16);
+      if (it.k === "box") { put(new THREE.BoxGeometry(step * 0.72, 0.1, 0.16), c, x, y + 0.05, z); }
+      else if (it.k === "jar") { put(new THREE.CylinderGeometry(step * 0.3, step * 0.3, 0.11, 10), c, x, y + 0.055, z); }
+      else if (it.k === "bot") {
+        put(new THREE.CylinderGeometry(step * 0.22, step * 0.22, 0.24, 10), c, x, y + 0.12, z);
+        put(new THREE.CylinderGeometry(step * 0.09, step * 0.12, 0.07, 8), c, x, y + 0.27, z);
+      } else if (it.k === "can") { put(new THREE.CylinderGeometry(step * 0.2, step * 0.2, 0.12, 10), c, x, y + 0.06, z); }
+      else if (it.k === "carton") { put(new THREE.BoxGeometry(step * 0.5, 0.15, 0.1), c, x, y + 0.075, z); }
+      else if (it.k === "egg") {
+        for (var e = 0; e < 4; e++) put(new THREE.SphereGeometry(0.021, 8, 6), 0xf2ece0, x - 0.03 + (e % 2) * 0.06, y + 0.03, z - 0.03 + Math.floor(e / 2) * 0.06);
+      } else if (it.k === "ball") { put(new THREE.SphereGeometry(0.036, 10, 8), c, x, y + 0.04, z); }
+      else { put(new THREE.CylinderGeometry(0.016, 0.016, 0.15, 8), c, x, y + 0.075, z); }
+    });
+  });
+})();
+
+
+
+/* =====================================================================
+   Korean streets stack: shops at street level, clinics, academies and
+   coin karaoke on the floors above. Without that the street reads as one
+   row of single-storey boxes, which no Seoul alley looks like.
+   ===================================================================== */
+(function shUpperFloors() {
+  var UPPER = [
+    [-23.8, "\uC815\uD615\uC678\uACFC\uC758\uC6D0", "#ffffff", "#1b4fa3"],   /* clinic over the pharmacy */
+    [-11.8, "\uB2F9\uAD6C\uC7A5", "#ffffff", "#8a2a6a"],                  /* nail salon over the hairdresser */
+    [28.2, "\uCF54\uC778\uB178\uB798\uBC29", "#ffe9a8", "#7a1f5c"],           /* coin karaoke over the chicken place */
+    [40.2, "\uACF5\uC778\uC911\uAC1C\uC0AC", "#ffffff", "#2d6e66"]            /* estate office, also on 2F */
+  ];
+  UPPER.forEach(function (u) {
+    var st = signTex(u[1], u[2], u[3], 512, 128, 56);
+    var m = new THREE.MeshStandardMaterial({ map: st, emissiveMap: st, emissive: 0xffffff, emissiveIntensity: 0.3, roughness: 0.6 });
+    NIGHT_MATS.push({ m: m, k: 0.9, base: 0.3 });
+    var sg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), m);
+    sg.position.set(u[0], 5.05, 12.43); sg.rotation.y = Math.PI; scene.add(sg);
+    /* the band of windows that sign sits on */
+    var wb = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.5, 0.08), mat(0x2f353b, 0.25, { metalness: 0.4 }));
+    wb.position.set(u[0], 4.95, 12.5); wb.castShadow = false; scene.add(wb);
+    /* a few lit windows, some of them with a light on and some not */
+    for (var i = 0; i < 4; i++) {
+      var lit = (i + Math.round(u[0])) % 3 !== 0;
+      var wm = new THREE.MeshStandardMaterial({ color: lit ? 0xfff2d0 : 0x1d2328, emissive: 0xffe6b0, emissiveIntensity: lit ? 0.45 : 0, roughness: 0.2 });
+      var w = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.95), wm);
+      w.position.set(u[0] - 1.95 + i * 1.3, 4.95, 12.455); w.rotation.y = Math.PI; scene.add(w);
+    }
+  });
+  /* the meat restaurant's extractor chimney, the thing you smell first */
+  var ch = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 3.2, 12), mat(0x8d9296, 0.6, { metalness: 0.4 }));
+  ch.position.set(53.2, 9.6, 12.9); ch.castShadow = true; scene.add(ch);
+})();
+
+/* =====================================================================
+   Korean shopfront cues: every sign gets a wood frame (현판) like a real
+   Seoul storefront, and a brass door bell you can ring on the way in.
+   ===================================================================== */
+(function shKoreanSigns() {
+  var wood = mat(0x5a3a22, 0.85);
+  var brass = mat(0xc9a227, 0.3, { metalness: 0.8 });
+  var SH = [
+    [-60, -44, "셀프빨래방"], [-43.6, -30, "반찬가게"], [-29.6, -18, "약국"],
+    [-17.6, -6, "철물점"], [-5.6, 6, "카페 · 겨울"], [6.4, 22, "24시 편의점"],
+    [22.4, 34, "치킨"], [34.4, 46, "정육점"], [46.4, 60, "고깃집"]
+  ];
+  SH.forEach(function (s) {
+    var cx = (s[0] + s[1]) / 2;
+    var w = Math.min(s[1] - s[0] - 1.2, 6);
+    /* the wood frame sits just proud of the sign, four rails */
+    var y = 3.55, z = 12.5;
+    shBox(scene, w + 0.24, 0.1, 0.07, 0x5a3a22, cx, y + 0.8, z, { r: 0.5, cast: false });
+    shBox(scene, w + 0.24, 0.1, 0.07, 0x5a3a22, cx, y - 0.8, z, { r: 0.5, cast: false });
+    shBox(scene, 0.1, 1.7, 0.07, 0x5a3a22, cx - w / 2 - 0.07, y, z, { r: 0.5, cast: false });
+    shBox(scene, 0.1, 1.7, 0.07, 0x5a3a22, cx + w / 2 + 0.07, y, z, { r: 0.5, cast: false });
+    /* a brass bell on the door frame, and the thing that makes it ring */
+    var bx = cx + 0.78;
+    var bell = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), brass);
+    bell.position.set(bx, 2.25, 12.44); scene.add(bell);
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.09), brass);
+    arm.position.set(bx, 2.32, 12.48); scene.add(arm);
+    addInteract({
+      pos: V(bx, 2.2, 12.3), r: 1.5,
+      label: function () { return s[2] + " · 推门进去"; },
+      act: function () { sfx("click"); }
+    });
+  });
+})();
+
+/* =====================================================================
+   Korean streets stack: shops at street level, clinics, academies and
+   coin karaoke on the floors above. Without that the street reads as one
+   row of single-storey boxes, which no Seoul alley looks like.
+   ===================================================================== */
+(function shUpperFloors() {
+  var UPPER = [
+    [-23.8, "\uC815\uD615\uC678\uACFC\uC758\uC6D0", "#ffffff", "#1b4fa3"],   /* clinic over the pharmacy */
+    [-11.8, "\uB2F9\uAD6C\uC7A5", "#ffffff", "#8a2a6a"],                  /* nail salon over the hairdresser */
+    [28.2, "\uCF54\uC778\uB178\uB798\uBC29", "#ffe9a8", "#7a1f5c"],           /* coin karaoke over the chicken place */
+    [40.2, "\uACF5\uC778\uC911\uAC1C\uC0AC", "#ffffff", "#2d6e66"]            /* estate office, also on 2F */
+  ];
+  UPPER.forEach(function (u) {
+    var st = signTex(u[1], u[2], u[3], 512, 128, 56);
+    var m = new THREE.MeshStandardMaterial({ map: st, emissiveMap: st, emissive: 0xffffff, emissiveIntensity: 0.3, roughness: 0.6 });
+    NIGHT_MATS.push({ m: m, k: 0.9, base: 0.3 });
+    var sg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), m);
+    sg.position.set(u[0], 5.05, 12.43); sg.rotation.y = Math.PI; scene.add(sg);
+    /* the band of windows that sign sits on */
+    var wb = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.5, 0.08), mat(0x2f353b, 0.25, { metalness: 0.4 }));
+    wb.position.set(u[0], 4.95, 12.5); wb.castShadow = false; scene.add(wb);
+    /* a few lit windows, some of them with a light on and some not */
+    for (var i = 0; i < 4; i++) {
+      var lit = (i + Math.round(u[0])) % 3 !== 0;
+      var wm = new THREE.MeshStandardMaterial({ color: lit ? 0xfff2d0 : 0x1d2328, emissive: 0xffe6b0, emissiveIntensity: lit ? 0.45 : 0, roughness: 0.2 });
+      var w = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.95), wm);
+      w.position.set(u[0] - 1.95 + i * 1.3, 4.95, 12.455); w.rotation.y = Math.PI; scene.add(w);
+    }
+  });
+  /* the meat restaurant's extractor chimney, the thing you smell first */
+  var ch = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 3.2, 12), mat(0x8d9296, 0.6, { metalness: 0.4 }));
+  ch.position.set(53.2, 9.6, 12.9); ch.castShadow = true; scene.add(ch);
+})();
+
+/* ---- more of what actually sits in his fridge: banchan, wine, fruit ---- */
+(function shFridgeStock2() {
+  var X0 = -5.62, Z0 = -10.8;
+  function carton(w, h, d, c, x, y, z, rot) {
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c, 0.5));
+    m.position.set(x, y, z); m.rotation.y = rot || 0; m.castShadow = true; scene.add(m); return m;
+  }
+  function bot(rad, h, c, x, y, z, neck) {
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, 12), mat(c, 0.22));
+    m.position.set(x, y, z); m.castShadow = true; scene.add(m);
+    if (neck) {
+      var n = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.38, rad * 0.55, h * 0.28, 10), mat(c, 0.22));
+      n.position.set(x, y + h / 2 + h * 0.13, z); scene.add(n);
+    }
+  }
+  bot(0.032, 0.26, 0x3a4a2a, X0 + 0.06, 1.25, Z0 + 0.1, true);
+  bot(0.036, 0.2, 0xe8e4d2, X0 + 0.16, 1.22, Z0 + 0.1, true);
+  bot(0.03, 0.21, 0x9ec8e8, X0 + 0.25, 1.22, Z0 + 0.09, false);
+  carton(0.1, 0.06, 0.08, 0xf0d070, X0 + 0.06, 1.15, Z0 + 0.32, 0.2);
+  carton(0.09, 0.05, 0.07, 0xf4e8c0, X0 + 0.2, 1.14, Z0 + 0.31, -0.15);
+  carton(0.13, 0.08, 0.13, 0xdfe8e4, X0 + 0.06, 1.6, Z0 + 0.1, 0.1);
+  carton(0.13, 0.08, 0.13, 0xdfe8e4, X0 + 0.06, 1.6, Z0 + 0.28, -0.08);
+  bot(0.05, 0.12, 0xa8321a, X0 + 0.24, 1.62, Z0 + 0.1, false);
+  bot(0.05, 0.12, 0x6a4a1a, X0 + 0.24, 1.62, Z0 + 0.26, false);
+  carton(0.1, 0.07, 0.1, 0xf2f0e6, X0 + 0.36, 1.6, Z0 + 0.18, 0.3);
+  carton(0.14, 0.08, 0.12, 0xd8d2c0, X0 + 0.08, 0.55, Z0 + 0.08, 0.15);
+  for (var i = 0; i < 3; i++) {
+    var f = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), mat(0xd9822a, 0.55));
+    f.position.set(X0 + 0.3 + (i % 2) * 0.05, 0.56, Z0 + 0.08 + Math.floor(i / 2) * 0.05);
+    scene.add(f);
+  }
+  carton(0.11, 0.05, 0.09, 0xf4f2ea, X0 + 0.14, 0.54, Z0 + 0.3, -0.2);
+  carton(0.13, 0.1, 0.1, 0x6a8a3a, X0 + 0.3, 0.57, Z0 + 0.3, 0.4);
+})();
+
+/* =====================================================================
+   Inside the fridge, as shapes and colours rather than white boxes:
+   a kimchi tub, banchan in glass, gochujang, wine, makgeolli, beer,
+   milk, cheese, eggs, apples, tangerines, a cucumber, tofu.
+   ===================================================================== */
+(function shFridgeFood() {
+  var X = -5.42, Z = -10.5, Y = Y1;
+  function m(geo, col, x, y, z, rough, metal) {
+    var mesh = new THREE.Mesh(geo, mat(col, rough === undefined ? 0.55 : rough, metal ? { metalness: metal } : undefined));
+    mesh.position.set(x, y, z); mesh.castShadow = true; scene.add(mesh); return mesh;
+  }
+  function bx3(w, h, d, c, x, y, z, r) { return m(new THREE.BoxGeometry(w, h, d), c, x, y, z, r); }
+  function cy3(rad, h, c, x, y, z, r) { return m(new THREE.CylinderGeometry(rad, rad, h, 12), c, x, y, z, r); }
+  function sp3(rad, c, x, y, z) { return m(new THREE.SphereGeometry(rad, 10, 8), c, x, y, z, 0.5); }
+  /* --- top shelf: kimchi and banchan --- */
+  /* a kimchi tub, lid off, the red cabbage sitting proud of the rim */
+  bx3(0.16, 0.09, 0.16, 0xe8e4da, X - 0.14, Y + 1.60, Z - 0.06, 0.55);
+  bx3(0.145, 0.022, 0.145, 0xb8321c, X - 0.14, Y + 1.678, Z - 0.06, 0.85);
+  bx3(0.05, 0.03, 0.045, 0xc94524, X - 0.175, Y + 1.688, Z - 0.085, 0.9);
+  bx3(0.045, 0.026, 0.05, 0xd2552c, X - 0.10, Y + 1.686, Z - 0.02, 0.9);
+  bx3(0.04, 0.022, 0.038, 0x9ec46a, X - 0.145, Y + 1.684, Z - 0.115, 0.7);
+  bx3(0.038, 0.02, 0.04, 0xe0703a, X - 0.20, Y + 1.682, Z - 0.03, 0.85);
+  bx3(0.17, 0.014, 0.17, 0xf4f1e8, X - 0.14, Y + 1.60, Z + 0.10, 0.45);
+  /* a bowl of baekchu kimchi beside it */
+  cy3(0.075, 0.055, 0xf2efe6, X + 0.03, Y + 1.60, Z - 0.02, 0.4);
+  cy3(0.062, 0.022, 0xbe3a1e, X + 0.03, Y + 1.645, Z - 0.02, 0.85);
+  bx3(0.03, 0.02, 0.028, 0x8fbb5c, X + 0.045, Y + 1.652, Z - 0.035, 0.7);
+  bx3(0.12, 0.08, 0.12, 0xd94a2a, X + 0.02, Y + 1.6, Z - 0.08, 0.5);
+  bx3(0.12, 0.08, 0.12, 0x5a8a3a, X + 0.02, Y + 1.6, Z + 0.06, 0.5);
+  cy3(0.045, 0.11, 0x8a2418, X + 0.16, Y + 1.61, Z - 0.04, 0.4);
+  cy3(0.045, 0.1, 0x5a3a1a, X + 0.16, Y + 1.61, Z + 0.08, 0.4);
+  /* --- middle shelf: wine, makgeolli, beer, milk, cheese, butter --- */
+  cy3(0.035, 0.28, 0x3a5a2a, X - 0.18, Y + 1.28, Z - 0.06, 0.2);
+  cy3(0.014, 0.07, 0x3a5a2a, X - 0.18, Y + 1.45, Z - 0.06, 0.2);
+  cy3(0.04, 0.2, 0xe8e2d0, X - 0.06, Y + 1.24, Z - 0.07, 0.35);
+  cy3(0.03, 0.13, 0xc9ccd0, X + 0.06, Y + 1.2, Z - 0.06, 0.25, 0.7);
+  cy3(0.03, 0.13, 0xc9ccd0, X + 0.13, Y + 1.2, Z - 0.05, 0.25, 0.7);
+  bx3(0.1, 0.16, 0.09, 0xf4f2ea, X + 0.04, Y + 1.22, Z + 0.08, 0.5);
+  bx3(0.1, 0.02, 0.09, 0x3a6ab0, X + 0.04, Y + 1.31, Z + 0.08, 0.5);
+  bx3(0.09, 0.055, 0.07, 0xf0d060, X - 0.14, Y + 1.15, Z + 0.1, 0.5);
+  bx3(0.08, 0.045, 0.06, 0xf6ecc0, X + 0.16, Y + 1.15, Z + 0.1, 0.5);
+  /* --- bottom: eggs, apples, tangerines, cucumber, tofu --- */
+  for (var e = 0; e < 6; e++) sp3(0.021, 0xf2ece0, X - 0.18 + (e % 3) * 0.045, Y + 0.66, Z - 0.02 + Math.floor(e / 3) * 0.045);
+  sp3(0.04, 0xc02a20, X - 0.02, Y + 0.69, Z - 0.06);
+  sp3(0.04, 0xc02a20, X + 0.07, Y + 0.69, Z - 0.02);
+  cy3(0.005, 0.02, 0x4a3a1a, X - 0.02, Y + 0.73, Z - 0.06, 0.6);
+  sp3(0.03, 0xd9822a, X + 0.14, Y + 0.67, Z - 0.06);
+  sp3(0.03, 0xd9822a, X + 0.18, Y + 0.67, Z + 0.02);
+  cy3(0.018, 0.16, 0x4a7a2a, X + 0.14, Y + 0.63, Z + 0.1, 0.5);
+  bx3(0.11, 0.05, 0.09, 0xf6f4ec, X - 0.14, Y + 0.63, Z + 0.1, 0.5);
+})();
+
+/* ---------- clear the roof-terrace set that hangs over the stair void ---------- */
+(function clearRoofClutter() {
+  var gone = [];
+  scene.updateMatrixWorld(true);
+  scene.traverse(function (o) {
+    if (!o.isMesh) return;
+    var e = o.matrixWorld.elements, x = e[12], y = e[13], z = e[14];
+    if (x > 1.55 && x < 3.35 && y > 6.18 && y < 7.10 && z > -5.65 && z < -3.30) gone.push(o);
+    if (x > -5.95 && x < -3.75 && y > 6.15 && y < 6.80 && z > -10.05 && z < -9.10) gone.push(o);
+    if (x > -5.70 && x < -5.10 && y > 6.85 && y < 7.55 && z > -4.70 && z < -3.25) gone.push(o);
+    if (x > 4.30 && x < 5.70 && y > 6.05 && y < 7.20 && z > -5.30 && z < -3.80) gone.push(o);
+    if (x > -5.78 && x < -5.02 && y > 6.05 && y < 6.85 && z > -4.72 && z < -3.78) gone.push(o);
+    if (x > -4.15 && x < -3.60 && y > 6.25 && y < 6.95 && z > -5.55 && z < -4.90) gone.push(o);
+    var bb2 = o.geometry.boundingBox || (o.geometry.computeBoundingBox(), o.geometry.boundingBox);
+    var hh = bb2.max.y - bb2.min.y, ww = Math.max(bb2.max.x - bb2.min.x, bb2.max.z - bb2.min.z);
+    var cc = o.material && o.material.color ? o.material.color.getHexString() : '';
+    var isRack = (x > -2.20 && x < 0.60 && z > -6.50 && z < -4.50);
+    if (!isRack && hh > 1.1 && ww < 0.3 && y > 6.5 && y < 9.0 && x > -6.5 && x < 3.5 && z > -9.5 && z < -1.0 && (cc === '8b9298' || cc === '9aa3a8' || cc === 'a5a39d')) gone.push(o);
+    if (x > -4.85 && x < -2.40 && y > 6.10 && y < 6.85 && z > -8.85 && z < -7.45) gone.push(o);
+    if (x > -2.55 && x < -1.05 && y > 6.10 && y < 6.90 && z > -8.30 && z < -7.10) gone.push(o);
+  });
+  gone.forEach(function (o) { if (o.parent) o.parent.remove(o); });
 })();

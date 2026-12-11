@@ -97,9 +97,6 @@ bx(scene, 0.4, 0.3, 0.3, 0xc0392b, -1.4, 1.05, 5.0 + 0.2, { r: 0.5 }); bx(scene,
 // ───────────────────────── detail pass: rooftop ─────────────────────────
 {
   const pyeong = grp(-0.8, Y3, -8.8); bx(pyeong, 2.0, 0.1, 1.2, 0xc9a77a, 0, 0.32, 0, { r: 0.6 }); for (const [a, b] of [[-0.9, -0.5], [0.9, -0.5], [-0.9, 0.5], [0.9, 0.5]]) bx(pyeong, 0.08, 0.32, 0.08, 0x8a6a4a, a, 0, b); addCol(-1.8, 0.2, -9.4, -8.2, Y3, Y3 + 0.45);
-  for (let i = 0; i < 6; i++) { const s = grp(-5.4 + 0.0, Y3 + 1.2, -3.5 - i * 0.18); for (let k = 0; k < 4; k++) bx(s, 0.04, 0.12, 0.03, 0xc0261c, 0, -k * 0.13, 0, { r: 0.5 }); }
-  cyl(0.25, 0.2, 0.3, cm(0x2f7a4a, 0.7), 3.9, Y3, -5.4, { cast: false }); cyl(0.25, 0.2, 0.3, cm(0xc0392b, 0.7), 4.3, Y3, -5.0, { cast: false });
-  const hose = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.025, 6, 22), cm(0x3a8a5a, 0.6)); hose.rotation.x = -Math.PI / 2; hose.position.set(5.2, Y3 + 0.05, -4.5); scene.add(hose);
   bx(scene, 0.55, 0.12, 0.4, 0x7a6a5a, -3.2, Y3 + 0.0, -5.0, { r: 1 }); bx(scene, 0.4, 0.08, 0.28, 0xd8c4a8, -3.2, Y3 + 0.12, -5.0, { r: 1 });
 }
 

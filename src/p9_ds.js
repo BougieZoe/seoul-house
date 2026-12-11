@@ -3121,7 +3121,7 @@ TICKERS.push(function () {
     shCyl(scene, 0.025, 0.025, 0.5, 0x3b3b3b, cx - 2.4 + i * 0.9, Y + 0.02, 14.3, { seg: 6 });
   }
   /* menu + steam + vendor */
-  var mt = signTex("\uBD84\uC2DD", "#FFF6E0", "#C0392B", 400, 300, 120);
+  var mt = signTex("\uBC18\uCC2C\uAC00\uAC8C", "#FFF6E0", "#C0392B", 400, 300, 120);
   var mm = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), new THREE.MeshStandardMaterial({ map: mt, roughness: 0.8 }));
   mm.position.set(cx, 2.2, Z1 - 0.09);
   mm.rotation.y = Math.PI;
@@ -3176,10 +3176,10 @@ TICKERS.push(function () {
     Z0 = 12.66,
     Z1 = 17.0;
   var list = [
-    [-60, -44, "\uC138\uD0C1\uC18C", "#1f5ea8"],
+    [-60, -44, "\uC140\uD504\uBE68\uB798\uBC29", "#1f5ea8"],
     [-29.6, -18, "\uC57D\uAD6D", "#1d8a4c"],
-    [-17.6, -6, "\uBBF8\uC6A9\uC2E4", "#6b4a9c"],
-    [34.4, 46, "\uBD80\uB3D9\uC0B0", "#2d6e66"],
+    [-17.6, -6, "\uCCA0\uBB3C\uC810", "#6b4a9c"],
+    [34.4, 46, "\uC815\uC721\uC810", "#2d6e66"],
     [46.4, 60, "\uACE0\uAE43\uC9D1", "#8c2a22"],
   ];
   function shell(x0, x1, accent, name, theme) {
@@ -3261,6 +3261,46 @@ TICKERS.push(function () {
     } else if (theme === "realestate") {
       shBox(scene, 1.6, 1.2, 0.05, 0xd8c8ac, x0 + 1.4, 1.2, Z1 - 0.12, { r: 0.7 });
       for (var m = 0; m < 6; m++) shBox(scene, 0.22, 0.3, 0.01, 0xffffff, x0 + 0.9 + (m % 3) * 0.45, 1.45 - Math.floor(m / 3) * 0.38, Z1 - 0.16, { r: 0.8, cast: false });
+    } else if (theme === "butcher") {
+      /* chilled case along the front, hanging meat at the back, a block and a scale */
+      shBox(scene, x1 - x0 - 2.2, 0.85, 0.9, 0xd6dadd, cx, Y, Z0 + 1.5, { r: 0.35 });
+      shBox(scene, x1 - x0 - 2.2, 0.05, 0.9, 0x2b2f33, cx, Y + 0.85, Z0 + 1.5, { r: 0.4 });
+      shBox(scene, x1 - x0 - 2.6, 0.5, 0.04, new THREE.MeshStandardMaterial({ color: 0xdfeef5, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.3 }), cx, Y + 1.2, Z0 + 1.1, { cast: false });
+      for (var mt = 0; mt < 6; mt++) {
+        shBox(scene, 0.8, 0.1, 0.6, 0x8a3a2a, cx - 2.6 + mt * 1.05, Y + 0.9, Z0 + 1.5, { r: 0.7 });
+        shBox(scene, 0.7, 0.05, 0.5, 0xd9822a, cx - 2.6 + mt * 1.05, Y + 0.98, Z0 + 1.5, { r: 0.7 });
+      }
+      shBox(scene, x1 - x0 - 3, 0.05, 0.05, 0xb8bcc0, cx, Y + 2.25, Z1 - 0.8, { cast: false });
+      for (var hg = 0; hg < 5; hg++) {
+        shBox(scene, 0.02, 0.32, 0.02, 0xb8bcc0, cx - 2.6 + hg * 1.3, Y + 2.05, Z1 - 0.8, { cast: false });
+        shBox(scene, 0.26, 0.5, 0.2, 0xb03a22, cx - 2.6 + hg * 1.3, Y + 1.6, Z1 - 0.8, { r: 0.6 });
+        shBox(scene, 0.24, 0.14, 0.18, 0xf0dcd4, cx - 2.6 + hg * 1.3, Y + 1.32, Z1 - 0.8, { r: 0.6 });
+      }
+      shBox(scene, 1.3, 0.8, 0.7, 0x8a5a2a, cx + 2.4, Y, Z1 - 1.6, { r: 0.5 });
+      shBox(scene, 1.4, 0.12, 0.8, 0xc9a27a, cx + 2.4, Y + 0.8, Z1 - 1.6, { r: 0.5 });
+      shBox(scene, 0.36, 0.14, 0.3, 0x33383d, cx + 1.8, Y + 0.92, Z1 - 1.6, { r: 0.4 });
+      shBox(scene, 0.9, 1.1, 0.5, 0x9aa2a8, cx - 3.0, Y, Z1 - 1.6, { r: 0.4 });
+    } else if (theme === "hardware") {
+      /* pegboard, bins of nails, brooms, a counter */
+      shBox(scene, x1 - x0 - 1.4, 1.9, 0.06, 0xd9cdb4, cx, Y + 0.5, Z1 - 0.2, { r: 0.8 });
+      for (var hb = 0; hb < 10; hb++) {
+        shBox(scene, 0.05, 0.45, 0.03, 0x8a8174, x0 + 1.2 + hb * 0.85, Y + 1.55, Z1 - 0.26, { cast: false });
+        shBox(scene, 0.16, 0.3, 0.04, [0xb03a22, 0x2d6e66, 0x33383d][hb % 3], x0 + 1.2 + hb * 0.85, Y + 1.2, Z1 - 0.26, { cast: false });
+      }
+      for (var hs = 0; hs < 3; hs++) {
+        shBox(scene, 1.9, 0.05, 0.5, 0x9a9a94, x0 + 1.4, Y + 0.45 + hs * 0.55, Z1 - 1.1, { cast: false });
+        shBox(scene, 1.9, 0.05, 0.5, 0x9a9a94, x1 - 2.4, Y + 0.45 + hs * 0.55, Z1 - 1.1, { cast: false });
+        for (var hk = 0; hk < 4; hk++) {
+          shBox(scene, 0.3, 0.26, 0.34, [0xc9a227, 0xdfd9cc, 0x2d6e66, 0x8a5a2a][(hk + hs) % 4], x0 + 0.7 + hk * 0.42, Y + 0.5 + hs * 0.55, Z1 - 1.1);
+          shBox(scene, 0.26, 0.22, 0.3, [0xdfd9cc, 0x8a5a2a, 0xc9a227, 0x33383d][(hk + hs) % 4], x1 - 3.1 + hk * 0.4, Y + 0.48 + hs * 0.55, Z1 - 1.1);
+        }
+      }
+      shBox(scene, 1.8, 0.85, 0.7, 0x6b5136, cx + 1.4, Y, Z0 + 1.6, { r: 0.5 });
+      shBox(scene, 1.9, 0.06, 0.8, 0x4a3a26, cx + 1.4, Y + 0.85, Z0 + 1.6, { r: 0.5 });
+      for (var hq = 0; hq < 4; hq++) {
+        shBox(scene, 0.04, 1.5, 0.04, 0x8a6a4a, x0 + 0.8 + hq * 0.16, Y, Z0 + 1.2, { r: 0.4 });
+        shBox(scene, 0.14, 0.26, 0.1, 0xc9a227, x0 + 0.8 + hq * 0.16, Y + 1.5, Z0 + 1.2);
+      }
     } else {
       for (var b = 0; b < 3; b++) {
         shBox(scene, 0.7, 0.06, 0.5, 0x2b2b2b, x0 + 1.5 + b * 1.6, Y + 0.75, Z1 - 1.1, { r: 0.6 });
@@ -3288,7 +3328,7 @@ TICKERS.push(function () {
     addCol(d1, x1, 12.32, 12.7, 0, 4);
   }
   list.forEach(function (s) {
-    shell(s[0], s[1], s[3], s[2], s[3] === 0x1f5ea8 ? "laundry" : s[0] === -29.6 ? "pharmacy" : s[0] === -17.6 ? "salon" : s[0] === 34.4 ? "realestate" : "bbq");
+    shell(s[0], s[1], s[3], s[2], s[3] === 0x1f5ea8 ? "laundry" : s[0] === -29.6 ? "pharmacy" : s[0] === -17.6 ? "hardware" : s[0] === 34.4 ? "butcher" : "bbq");
   });
   shFacePass();
 })();
@@ -3475,13 +3515,13 @@ TICKERS.push(function () {
   });
   var shops = [
     [-60, -44, "\uC138\uD0C1", "#F2E8D5"],
-    [-43.6, -30, "\uBD84\uC2DD", "#E4572E"],
+    [-43.6, -30, "\uBC18\uCC2C\uAC00\uAC8C", "#E4572E"],
     [-29.6, -18, "\uC57D\uAD6D", "#3E7D5A"],
-    [-17.6, -6, "\uBBF8\uC6A9\uC2E4", "#8A6AA8"],
+    [-17.6, -6, "\uCCA0\uBB3C\uC810", "#8A6AA8"],
     [-5.6, 6, "\uCE74\uD398", "#E8D8BE"],
     [6.4, 22, "24\uC2DC", "#1B4FA3"],
     [22.4, 34, "\uCE58\uD0A8", "#C0392B"],
-    [34.4, 46, "\uBD80\uB3D9\uC0B0", "#2D6E66"],
+    [34.4, 46, "\uC815\uC721\uC810", "#2D6E66"],
     [46.4, 60, "\uACE0\uAE43\uC9D1", "#8C2A22"],
   ];
   shops.forEach(function (s) {
@@ -4291,41 +4331,6 @@ TICKERS.push(function () {
     pl.position.set(l[0], l[1], l[2]);
     scene.add(pl);
   });
-
-  /* ---- 김치냉장고: the stand-alone unit every Korean kitchen has, next to the run ---- */
-  var kx = -5.62,
-    kz = -9.5;
-  shBox(scene, 0.62, 1.28, 0.66, 0xeef0ee, kx, Y1, kz, { r: 0.45, cast: true });
-  shBox(scene, 0.66, 0.05, 0.7, 0xd6d9d6, kx, Y1 + 1.28, kz, { r: 0.4, cast: false });
-  shBox(scene, 0.58, 0.03, 0.02, 0xb9bdbb, kx, Y1 + 0.72, kz - 0.34, { r: 0.5, cast: false });
-  shBox(scene, 0.05, 0.16, 0.03, 0xb9bdbb, kx - 0.2, Y1 + 0.92, kz - 0.35, { r: 0.5, cast: false });
-  var kt = ctex(420, 150, function (g, w, h) {
-    g.fillStyle = "#eef0ee";
-    g.fillRect(0, 0, w, h);
-    g.fillStyle = "#3f5f8a";
-    g.font = '700 54px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.fillText("김치냉장고", w / 2, h * 0.44);
-    g.fillStyle = "#8a9094";
-    g.font = '600 26px "Apple SD Gothic Neo",sans-serif';
-    g.fillText("KIMCHI  ·  220L", w / 2, h * 0.80);
-  });
-  var km = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.18), new THREE.MeshStandardMaterial({ map: kt, roughness: 0.6 }));
-  km.position.set(kx + 0.315, Y1 + 1.02, kz);
-  km.rotation.y = Math.PI / 2;
-  scene.add(km);
-  addCol(kx - 0.33, kx + 0.33, kz - 0.35, kz + 0.35, Y1, Y1 + 1.3);
-
-  /* ---- 정수기: the rented water purifier, by the balcony door ---- */
-  var wx = 5.42,
-    wz = -4.5;
-  shBox(scene, 0.34, 0.96, 0.42, 0xf2f4f4, wx, Y1, wz, { r: 0.4, cast: true });
-  shBox(scene, 0.36, 0.1, 0.44, 0x2f6aa8, wx, Y1 + 0.96, wz, { r: 0.4, cast: false });
-  shBox(scene, 0.06, 0.16, 0.03, 0x9aa0a4, wx - 0.1, Y1 + 0.7, wz - 0.215, { r: 0.4, cast: false });
-  shBox(scene, 0.03, 0.1, 0.03, 0x9aa0a4, wx + 0.06, Y1 + 0.72, wz - 0.215, { r: 0.4, cast: false });
-  shBox(scene, 0.2, 0.05, 0.02, 0xdfe3e6, wx, Y1 + 0.86, wz - 0.215, { r: 0.4, cast: false });
-  addCol(wx - 0.18, wx + 0.18, wz - 0.22, wz + 0.22, Y1, Y1 + 1.0);
 
   /* ---- 벽걸이 에어컨 in the bedroom, over the head of the bed ---- */
   var ax = -3.55,
