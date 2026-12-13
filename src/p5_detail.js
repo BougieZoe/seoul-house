@@ -145,9 +145,14 @@ function person(o) {
   const tw = o.puffy ? 0.3 : 0.24; const torso = new THREE.Mesh(new THREE.BoxGeometry(tw, 0.62, 0.46), jk); torso.position.y = 1.17; torso.castShadow = true; g.add(torso);
   if (o.puffy) { for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(tw + 0.02, 0.03, 0.48), cm(0x000000, 1)); r.material = new THREE.MeshStandardMaterial({ color: 0x000, transparent: true, opacity: 0.18 }); r.position.y = 0.97 + i * 0.17; g.add(r); } }
   for (const z of [-0.28, 0.28]) { const p = new THREE.Group(); p.position.set(0, 1.42, z); const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.6, 0.12), jk); m.position.y = -0.3; p.add(m); const hd = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 5), sk); hd.position.y = -0.62; p.add(hd); g.add(p); arms.push(p); }
+  /* hands on the end of each arm and a neck under the head, so a body reads as a body */
+  for (const z of [-0.28, 0.28]) { const hd = new THREE.Mesh(new THREE.SphereGeometry(0.052, 8, 6), sk); hd.position.set(0.01, 1.13, z); g.add(hd); }
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.055, 0.09, 8), sk); neck.position.y = 1.51; g.add(neck);
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 9), sk); head.position.y = 1.6; head.castShadow = true; g.add(head);
   if (o.hat) { const hat = new THREE.Mesh(new THREE.SphereGeometry(0.135, 10, 7, 0, Math.PI * 2, 0, Math.PI / 2), cm(o.hat, 0.9)); hat.position.y = 1.6; g.add(hat); }
-  else { const hair = new THREE.Mesh(new THREE.SphereGeometry(0.129, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.58), hr); hair.position.set(-0.012, 1.598, 0); g.add(hair); }
+  else { const hair = new THREE.Mesh(new THREE.SphereGeometry(0.132, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.6), hr); hair.position.set(-0.012, 1.596, 0); g.add(hair);
+    const nape = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.11, 0.2), hr); nape.position.set(-0.075, 1.56, 0); g.add(nape);
+    for (const hz of [-0.1, 0.1]) { const side = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.045), hr); side.position.set(-0.03, 1.575, hz); g.add(side); } }
   /* eyes and a mouth on the +x face, so a head is not a blank ball */
   for (const ez of [-0.046, 0.046]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), cm(0x241c18, 0.5)); e.position.set(0.105, 1.617, ez); g.add(e); }
   { const br = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.012, 0.05), cm(0x6a4a3a, 0.8)); br.position.set(0.116, 1.6, 0); g.add(br); }

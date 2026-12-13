@@ -228,6 +228,11 @@ function car(x, z, color, ry = 0) {
   box(1.15, 0.12, 1.76, body, -1.55, 0.9, 0, { parent: g });
   /* cabin: glass box with a roof panel and four pillars */
   box(2.18, 0.46, 1.62, glassM, -0.12, 0.92, 0, { parent: g, cast: false });
+  /* windshield and rear screen lean back, which is what makes a car read as a car */
+  const wsF = box(0.05, 0.62, 1.5, glassM, 0.98, 1.06, 0, { parent: g, cast: false }); wsF.rotation.z = -0.62;
+  const wsR = box(0.05, 0.58, 1.48, glassM, -1.2, 1.06, 0, { parent: g, cast: false }); wsR.rotation.z = 0.66;
+  const nose = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.62, 0.9, 4), body);
+  nose.rotation.set(Math.PI / 2, Math.PI / 4, 0); nose.position.set(1.72, 0.66, 0); nose.scale.set(1, 1, 0.34); g.add(nose);
   box(2.26, 0.1, 1.56, body, -0.12, 1.36, 0, { parent: g });
   for (const [px, pz] of [[1.0, 0.79], [1.0, -0.79], [-1.24, 0.79], [-1.24, -0.79]]) box(0.1, 0.5, 0.08, body, px, 0.92, pz, { parent: g, cast: false });
   box(0.1, 0.5, 1.6, body, -1.3, 0.92, 0, { parent: g, cast: false });
@@ -237,6 +242,15 @@ function car(x, z, color, ry = 0) {
     w.rotation.x = Math.PI / 2; w.position.set(wx, 0.33, wz); w.castShadow = true; g.add(w);
     const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.235, 14), mat(0xb9bec2, 0.3, { metalness: 0.8 }));
     rim.rotation.x = Math.PI / 2; rim.position.set(wx, 0.33, wz); g.add(rim);
+    /* five spokes and a chrome hub, so the wheel reads at a glance */
+    for (let sp = 0; sp < 5; sp++) {
+      const spk = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.32, 0.06), mat(0xd7dbde, 0.35, { metalness: 0.85 }));
+      spk.position.set(wx, 0.33, wz > 0 ? 0.885 : -0.885);
+      spk.rotation.z = (sp / 5) * Math.PI * 2;
+      g.add(spk);
+    }
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.245, 10), mat(0xe6e9ec, 0.25, { metalness: 0.9 }));
+    hub.rotation.x = Math.PI / 2; hub.position.set(wx, 0.33, wz); g.add(hub);
     box(0.78, 0.16, 0.06, trim, wx, 0.62, wz > 0 ? 0.9 : -0.9, { parent: g, cast: false });
   }
   /* lights, grille, plate, mirrors */
