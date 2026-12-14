@@ -207,22 +207,6 @@ for (let i = 0; i < CAB.n; i++) {
     act() { CAB.open[di] = !CAB.open[di]; sfx("click"); },
   });
 }
-window.addEventListener("keydown", (ev) => {
-  if (ev.key !== "e" && ev.key !== "E") return;
-  const P0 = window.__seoul && window.__seoul.P;
-  if (!P0 || Math.abs(P0.y - Y1) > 1.2) return;
-  if (P0.z < KZ + 0.15 || P0.z > KZ + 1.2) return;
-  let best = 0.75, which = -1;
-  for (let i = 0; i < CAB.n; i++) {
-    const cx = CABX0 + (CABW / CAB.n) * (i + 0.5);
-    const d = Math.abs(P0.x - cx);
-    if (d < best) { best = d; which = i; }
-  }
-  if (which < 0) return;
-  CAB.open[which] = !CAB.open[which];
-  sfx("click");
-  ev.stopImmediatePropagation();
-}, true);
 TICKERS.push((dt) => {
   for (let i = 0; i < CAB.n; i++) {
     const target = CAB.open[i] ? -1.5 : 0;
@@ -236,7 +220,35 @@ bx(scene, 0.62, 0.02, 0.5, 0x18191b, -2.2, Y1 + 0.9, KZ, { r: 0.3 });           
 const burnerMat = new THREE.MeshStandardMaterial({ color: 0x223a66, emissive: 0x4aa3ff, emissiveIntensity: 0, roughness: 0.4 });
 const burner = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 6, 20), burnerMat); burner.rotation.x = Math.PI / 2; burner.position.set(-2.2, Y1 + 0.925, KZ); scene.add(burner);
 bx(scene, 0.7, 0.14, 0.45, M.steel, -2.2, Y1 + 1.75, KZ - 0.05, { r: 0.3 }); bx(scene, 0.22, 0.6, 0.22, M.steel, -2.2, Y1 + 1.9, KZ - 0.12, { r: 0.3 });
-bx(scene, 1.3, 0.7, 0.36, 0xece6da, -1.0, Y1 + 1.5, KZ - 0.12, { col: false }); // pantry cupboard (ramen lives here)
+/* pantry cupboard: a real box with a door, and Korean ramyeon stacked inside */
+const RAMEN_CAB = { open: false, door: null };
+{
+  const cx0 = -1.65, cx1 = -0.35, cy0 = Y1 + 1.5, cy1 = Y1 + 2.2, cz0 = KZ - 0.30, cz1 = KZ + 0.06;
+  const shell = 0xece6da;
+  bx(scene, cx1 - cx0, 0.03, cz1 - cz0, shell, (cx0 + cx1) / 2, cy1 - 0.03, (cz0 + cz1) / 2, { r: 0.6 });   // top
+  bx(scene, cx1 - cx0, 0.03, cz1 - cz0, shell, (cx0 + cx1) / 2, cy0, (cz0 + cz1) / 2, { r: 0.6 });            // bottom
+  bx(scene, 0.03, cy1 - cy0, cz1 - cz0, shell, cx0, cy0, (cz0 + cz1) / 2, { r: 0.6 });                        // left
+  bx(scene, 0.03, cy1 - cy0, cz1 - cz0, shell, cx1, cy0, (cz0 + cz1) / 2, { r: 0.6 });                        // right
+  bx(scene, cx1 - cx0, cy1 - cy0, 0.02, 0xdfd8ca, (cx0 + cx1) / 2, cy0, cz0, { r: 0.7 });                     // back
+  /* the packs: Shin, Jin, Neoguri, Samyang, Chapagetti, Ansung, Yukgaejang, Bibim */
+  const RAM = [[0xc8261f, -1.52], [0xe0662a, -1.33], [0xd94f1e, -1.14], [0xe8b02a, -0.95], [0x3a2a22, -0.76], [0x2a5aa8, -0.57], [0xb03a22, -0.44], [0x4a8a3a, -1.52]];
+  for (let k = 0; k < RAM.length; k++) {
+    const [col, rx] = RAM[k];
+    const ry = k === 7 ? cy0 + 0.26 : cy0 + 0.04;
+    bx(scene, 0.17, 0.22, 0.09, col, rx, ry, cz0 + 0.12, { r: 0.55, cast: false });
+    bx(scene, 0.15, 0.05, 0.005, 0xf4f1e8, rx, ry + 0.13, cz0 + 0.075, { r: 0.4, cast: false });
+  }
+  const dg = new THREE.Group();
+  dg.position.set(cx1 - 0.015, cy0, cz1);
+  scene.add(dg);
+  bx(dg, 1.27, 0.66, 0.03, 0xe8e2d4, -0.635, 0.02, 0, { r: 0.5 });
+  bx(dg, 0.03, 0.11, 0.03, M.steel, -1.22, 0.34, 0.03, { r: 0.3 });
+  RAMEN_CAB.door = dg;
+  TICKERS.push((dt) => {
+    const target = RAMEN_CAB.open ? 1.55 : 0;
+    dg.rotation.y += (target - dg.rotation.y) * Math.min(1, dt * 8);
+  });
+}
 bx(scene, 0.02, 0.6, 0.01, 0x8a8174, -1.0, Y1 + 1.55, KZ + 0.07);
 // fridge door (swings)
 const fridgeDoor = new THREE.Group(); fridgeDoor.position.set(-5.75, Y1, KZ + 0.42); scene.add(fridgeDoor);
@@ -369,7 +381,7 @@ addInteract({ pos: V(-1.0, Y2 + 0.8, -10.65), r: 1.9, label: () => T('lamp'), ac
 addInteract({ pos: V(1.45, 1.25, -2.15), r: 1.6, label: () => T(S.ondol ? 'ondol_off' : 'ondol_on'), act() { S.ondol = !S.ondol; sfx('click'); toast(T(S.ondol ? 'ondol_t1' : 'ondol_t0')); } });
 addInteract({ pos: V(-5.4, 1.1, -10.1), r: 1.9, label: () => T(S.fridge ? 'fr_close' : 'fr_open'), act() { S.fridge = !S.fridge; sfx('click'); if (S.fridge) toast(T('fr_t')); } });
 addInteract({ pos: V(-1.0, 1.9, -10.3), r: 1.05, label: () => T(S.ramen === 'none' || S.ramen === 'eaten' ? 'cup_take' : 'cup_have'),
-  act() { if (S.ramen === 'none' || S.ramen === 'eaten') { S.ramen = 'have'; sfx('click'); toast(T('cup_t1')); } else toast(T('cup_t2')); } });
+  act() { if (S.ramen === 'none' || S.ramen === 'eaten') { S.ramen = 'have'; RAMEN_CAB.open = true; sfx('click'); toast(T('cup_t1')); } else { RAMEN_CAB.open = !RAMEN_CAB.open; sfx('click'); } } });
 addInteract({ pos: V(-2.2, 1.0, -10.0), r: 1.9,
   label: () => T({ none: 'st_none', have: 'st_have', cooking: 'st_cooking', ready: 'st_ready', bowl: 'st_idle', eaten: 'st_none' }[S.ramen]),
   act() {
