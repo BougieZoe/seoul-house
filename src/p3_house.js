@@ -349,22 +349,7 @@ bx(scene, 0.9, 0.02, 0.9, 0x4a4036, 0.6, Y2 + 0.014, -7.4, { r: 1 }); // yoga ma
   for (const x of [-2.0, 0.4]) { bx(scene, 0.04, 1.3, 0.04, rackM, x, Y3, -6.2); bx(scene, 0.04, 1.3, 0.04, rackM, x, Y3, -4.8); }
   bx(scene, 2.44, 0.04, 0.04, rackM, -0.8, Y3 + 1.28, -6.2);
   bx(scene, 2.44, 0.04, 0.04, rackM, -0.8, Y3 + 1.28, -4.8);
-  const cloth = [[-1.8, 0xf2f2ee, 0.7], [-1.2, 0x6f9fd0, 0.9], [-0.6, 0xe8b6c0, 0.6], [0.0, 0xf5f0d8, 0.8]]; cloth.forEach(([x, c, h]) => { const cl = bx(scene, 0.45, h, 0.02, c, x, Y3 + 1.25 - h, -6.2, { r: 1 }); cl.userData.sway = 1; window.addEventListener("keydown", (ev) => {
-  if (ev.key !== "e" && ev.key !== "E") return;
-  const P0 = window.__seoul && window.__seoul.P;
-  if (!P0 || Math.abs(P0.y - Y1) > 1.2) return;
-  if (P0.z < KZ + 0.15 || P0.z > KZ + 1.2) return;
-  let best = 0.75, which = -1;
-  for (let i = 0; i < CAB.n; i++) {
-    const cx = CABX0 + (CABW / CAB.n) * (i + 0.5);
-    const d = Math.abs(P0.x - cx);
-    if (d < best) { best = d; which = i; }
-  }
-  if (which < 0) return;
-  CAB.open[which] = !CAB.open[which];
-  sfx("click");
-  ev.stopImmediatePropagation();
-}, true);
+  const cloth = [[-1.8, 0xf2f2ee, 0.7], [-1.2, 0x6f9fd0, 0.9], [-0.6, 0xe8b6c0, 0.6], [0.0, 0xf5f0d8, 0.8]]; cloth.forEach(([x, c, h]) => { const cl = bx(scene, 0.45, h, 0.02, c, x, Y3 + 1.25 - h, -6.2, { r: 1 }); cl.userData.sway = 1;
 TICKERS.push((dt, t) => { cl.rotation.z = Math.sin(t * 1.6 + x * 3) * (0.05 + WU.uRain.value * 0.0 + (S.windy || 0) * 0.15); }); });
   // string lights
   const bulbM = new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffd08a, emissiveIntensity: 0 }); NIGHT_MATS.push({ m: bulbM, k: 2.5 });
