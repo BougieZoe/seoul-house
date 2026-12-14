@@ -199,6 +199,13 @@ for (let i = 0; i < CAB.n; i++) {
   box(w - 0.02, 0.78, 0.035, cm(0xe8e3d8, 0.5), (w - 0.02) / 2, 0.0, 0, { parent: g, cast: false });
   box(0.028, 0.11, 0.028, M.steel, w - 0.1, 0.62, 0.035, { parent: g, cast: false });
   CAB.doors.push(g);
+  /* the door answers E itself, so the prompt says open the cupboard, not take something */
+  const di = i;
+  addInteract({
+    pos: new THREE.Vector3(CABX0 + w * i + w / 2, Y1 + 1.0, KZ + 0.75), r: 1.35,
+    label: () => T(CAB.open[di] ? 'cab_close' : 'cab_open'),
+    act() { CAB.open[di] = !CAB.open[di]; sfx("click"); },
+  });
 }
 window.addEventListener("keydown", (ev) => {
   if (ev.key !== "e" && ev.key !== "E") return;
@@ -361,7 +368,7 @@ addInteract({ pos: V(3.0, Y2 + 1.25, -10.8), r: 1.8, label: () => T('sw2'), act(
 addInteract({ pos: V(-1.0, Y2 + 0.8, -10.65), r: 1.9, label: () => T('lamp'), act() { const on = S.lamp ?? false; S.lamp = !on; sfx('click'); } });
 addInteract({ pos: V(1.45, 1.25, -2.15), r: 1.6, label: () => T(S.ondol ? 'ondol_off' : 'ondol_on'), act() { S.ondol = !S.ondol; sfx('click'); toast(T(S.ondol ? 'ondol_t1' : 'ondol_t0')); } });
 addInteract({ pos: V(-5.4, 1.1, -10.1), r: 1.9, label: () => T(S.fridge ? 'fr_close' : 'fr_open'), act() { S.fridge = !S.fridge; sfx('click'); if (S.fridge) toast(T('fr_t')); } });
-addInteract({ pos: V(-1.0, 1.9, -10.3), r: 1.9, label: () => T(S.ramen === 'none' || S.ramen === 'eaten' ? 'cup_take' : 'cup_have'),
+addInteract({ pos: V(-1.0, 1.9, -10.3), r: 1.05, label: () => T(S.ramen === 'none' || S.ramen === 'eaten' ? 'cup_take' : 'cup_have'),
   act() { if (S.ramen === 'none' || S.ramen === 'eaten') { S.ramen = 'have'; sfx('click'); toast(T('cup_t1')); } else toast(T('cup_t2')); } });
 addInteract({ pos: V(-2.2, 1.0, -10.0), r: 1.9,
   label: () => T({ none: 'st_none', have: 'st_have', cooking: 'st_cooking', ready: 'st_ready', bowl: 'st_idle', eaten: 'st_none' }[S.ramen]),
