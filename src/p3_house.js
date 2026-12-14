@@ -221,7 +221,7 @@ const burnerMat = new THREE.MeshStandardMaterial({ color: 0x223a66, emissive: 0x
 const burner = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 6, 20), burnerMat); burner.rotation.x = Math.PI / 2; burner.position.set(-2.2, Y1 + 0.925, KZ); scene.add(burner);
 bx(scene, 0.7, 0.14, 0.45, M.steel, -2.2, Y1 + 1.75, KZ - 0.05, { r: 0.3 }); bx(scene, 0.22, 0.6, 0.22, M.steel, -2.2, Y1 + 1.9, KZ - 0.12, { r: 0.3 });
 /* pantry cupboard: a real box with a door, and Korean ramyeon stacked inside */
-const RAMEN_CAB = { open: false, door: null };
+const RAMEN_CAB = { open: false, door: null, t: 0 };
 {
   const cx0 = -1.65, cx1 = -0.35, cy0 = Y1 + 1.5, cy1 = Y1 + 2.2, cz0 = KZ - 0.30, cz1 = KZ + 0.06;
   const shell = 0xece6da;
@@ -245,6 +245,7 @@ const RAMEN_CAB = { open: false, door: null };
   bx(dg, 0.03, 0.11, 0.03, M.steel, -1.22, 0.34, 0.03, { r: 0.3 });
   RAMEN_CAB.door = dg;
   TICKERS.push((dt) => {
+    if (RAMEN_CAB.t > 0) { RAMEN_CAB.t -= dt; if (RAMEN_CAB.t <= 0) RAMEN_CAB.open = false; }
     const target = RAMEN_CAB.open ? 1.55 : 0;
     dg.rotation.y += (target - dg.rotation.y) * Math.min(1, dt * 8);
   });
@@ -381,7 +382,7 @@ addInteract({ pos: V(-1.0, Y2 + 0.8, -10.65), r: 1.9, label: () => T('lamp'), ac
 addInteract({ pos: V(1.45, 1.25, -2.15), r: 1.6, label: () => T(S.ondol ? 'ondol_off' : 'ondol_on'), act() { S.ondol = !S.ondol; sfx('click'); toast(T(S.ondol ? 'ondol_t1' : 'ondol_t0')); } });
 addInteract({ pos: V(-5.4, 1.1, -10.1), r: 1.9, label: () => T(S.fridge ? 'fr_close' : 'fr_open'), act() { S.fridge = !S.fridge; sfx('click'); if (S.fridge) toast(T('fr_t')); } });
 addInteract({ pos: V(-1.0, 1.9, -10.3), r: 1.05, label: () => T(S.ramen === 'none' || S.ramen === 'eaten' ? 'cup_take' : 'cup_have'),
-  act() { if (S.ramen === 'none' || S.ramen === 'eaten') { S.ramen = 'have'; RAMEN_CAB.open = true; sfx('click'); toast(T('cup_t1')); } else { RAMEN_CAB.open = !RAMEN_CAB.open; sfx('click'); } } });
+  act() { if (S.ramen === 'none' || S.ramen === 'eaten') { S.ramen = 'have'; RAMEN_CAB.open = true; RAMEN_CAB.t = 1.5; sfx('click'); toast(T('cup_t1')); } else { RAMEN_CAB.open = !RAMEN_CAB.open; sfx('click'); } } });
 addInteract({ pos: V(-2.2, 1.0, -10.0), r: 1.9,
   label: () => T({ none: 'st_none', have: 'st_have', cooking: 'st_cooking', ready: 'st_ready', bowl: 'st_idle', eaten: 'st_none' }[S.ramen]),
   act() {
